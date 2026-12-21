@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aVushtep Micro Finance</title>
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0;padding:0}
+.header{background:#1a7a3a;color:white;text-align:center;padding:18px 15px}
+.header img{width:120px;height:120px;border-radius:50%;background:white;padding:5px;object-fit:cover}
+.header h1{margin:5px 0 0;font-size:34px}
+.header p{margin:4px 0}
+.card{background:white;margin:15px;padding:18px;border-radius:12px}
+input{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
+label{font-weight:bold;font-size:14px}
+.btn{padding:13px 20px;border:none;border-radius:8px;color:white;font-size:16px;cursor:pointer;margin:5px}
+.green{background:#1a7a3a}
+.dark{background:#333}
+#chargesBox{display:none;background:#e8f5e9;border:1px solid #1a7a3a;padding:14px;border-radius:10px;margin:12px 0}
+#myAlert{display:none;background:#fff3cd;border:1px solid #ffcc00;padding:15px;margin:15px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="header">
+  <img src="logo.JPG" alt="aVushtep Logo" HEIGHT "125">
+  <h1>aVushtep</h1>
+  <p><b>Micro Finance Loans</b></p>
+  <p>$10 to $500</p>
+  <p>Fast • Fair • Friendly</p>
+  <p>Call Tendai 0775 213 762</p>
+</div>
+<div style="text-align:center;padding:10px">
+  <button class="btn green" onclick="showApply()">Apply for a Loan</button>
+  <button class="btn dark" onclick="askPin()">Owner</button>
+</div>
+<div id="applyPage" class="card">
+  <h2 style="margin-top:0">Apply for a Loan</h2>
+  <label>First Name</label>
+  <input id="a_first" placeholder="e.g. Tanaka">
+  <label>Last Name</label>
+  <input id="a_last" placeholder="e.g. Vushe">
+  <label>Phone Number</label>
+  <input id="a_phone" placeholder="e.g. 0775213744">
+  <label>Amount Needed ($)</label>
+  <input id="a_amount" type="number" placeholder="e.g. 100" oninput="calculateCharges()">
+  <label>Repayment Period (Days)</label>
+  <input id="a_period" type="number" placeholder="e.g. 31" value="31" oninput="calculateCharges()">
+  <div id="chargesBox">
+    <b>Your Loan Charges</b>
+    <p style="margin:6px 0">Loan Amount: $<span id="c_amount">0</span></p>
+    <p style="margin:6px 0">Interest (30% per 31 days): $<span id="c_interest">0</span></p>
+    <hr>
+    <p style="margin:6px 0;font-size:19px"><b>Total To Repay: $<span id="c_total">0</span></b></p>
+    <p style="margin:6px 0;color:#555;font-size:13px">Pay back in <span id="c_days">31</span> days</p>
+    <p style="margin:6px 0;color:#1a7a3a;font-weight:bold;font-size:14px">Due Date: <span id="c_date">-</span></p>
+  </div>
+  <button class="btn green" style="width:100%" onclick="submitApplication()">SEND APPLICATION</button>
+  <p style="text-align:center;color:#555;font-size:14px">Tendai will call you</p>
+</div>
+<div id="ownerPage" class="card" style="display:none">
+  <h2>Owner</h2>
+  <div id="myAlert">
+    <b>New Application!</b>
+    <p id="alertText"></p>
+    <button class="btn green" onclick="remindMe()">Remind Me in 5 min</button>
+    <button class="btn dark" onclick="closeAlert()">Close</button>
+  </div>
+  <div id="appList"></div>
+  <button class="btn dark" onclick="showApply()">Back</button>
+</div>
+<script>
+var OWNER_PIN = "1820";
+function showApply(){ document.getElementById("applyPage").style.display="block"; document.getElementById("ownerPage").style.display="none"; }
+function askPin(){
+  var pin = prompt("Enter Owner PIN:");
+  if(pin === OWNER_PIN){
+    document.getElementById("applyPage").style.display="none";
+    document.getElementById("ownerPage").style.display="block";
+    loadApps();
+  } else if(pin !== null){
+    alert("Wrong PIN. Only Tendai can open this.");
+  }
+}
+function calculateCharges(){
+  var amount = parseFloat(document.getElementById("a_amount").value) || 0;
+  var days = parseInt(document.getElementById("a_period").value) || 31;
+  var interest = amount * 0.30 * (days / 31);
+  var total = amount + interest;
+  var due = new Date(); due.setDate(due.getDate() + days); var dueStr = due.toDateString();
+  if(amount > 0){
+    document.getElementById("chargesBox").style.display="block";
+    document.getElementById("c_amount").innerText = amount.toFixed(2);
+    document.getElementById("c_interest").innerText = interest.toFixed(2);
+    document.getElementById("c_total").innerText = total.toFixed(2);
+    document.getElementById("c_days").innerText = days;
+    document.getElementById("c_date").innerText = dueStr;
+  } else { document.getElementById("chargesBox").style.display="none"; }
+  return {interest:interest, total:total, dueStr:dueStr};
+}
+function submitApplication(){
+  var first = document.getElementById("a_first").value.trim();
+  var last = document.getElementById("a_last").value.trim();
+  var phone = document.getElementById("a_phone").value.trim();
+  var amount = document.getElementById("a_amount").value.trim();
+  var period = document.getElementById("a_period").value.trim();
+  if(!first || !phone || !amount){ alert("Please fill First Name, Phone and Amount"); return; }
+  var charges = calculateCharges();
+  var msg = "NEW LOAN APPLICATION - aVushtep\n\nName: " + first + " " + last + "\nPhone: " + phone + "\nAmount: $" + amount + "\nPeriod: " + period + " days\nInterest (30% per 31 days): $" + charges.interest.toFixed(2) + "\nTotal To Repay: $" + charges.total.toFixed(2) + "\nDue Date: " + charges.dueStr;
+  var apps = JSON.parse(localStorage.getItem("apps") || "[]");
+  apps.push({name:first+" "+last, phone:phone, amount:amount, period:period, interest:charges.interest.toFixed(2), total:charges.total.toFixed(2), due:charges.dueStr, time:new Date().toLocaleString()});
+  localStorage.setItem("apps", JSON.stringify(apps)); localStorage.setItem("lastApp", msg);
+  fetch("https://formsubmit.co/ajax/Tendaipvushe@gmail.com", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      subject: "NEW LOAN APPLICATION - " + first + " " + last + " $" + amount,
+      name: first + " " + last,
+      phone: phone,
+      amount: "$" + amount,
+      period: period + " days",
+      interest: "$" + charges.interest.toFixed(2),
+      total_to_repay: "$" + charges.total.toFixed(2),
+      due_date: charges.dueStr,
+      message: msg,
+      _template: "table",
+      _captcha: "false"
+    })
+  }).then(function(){ alert("Thank you " + first + "! Application sent. Total to repay is $" + charges.total.toFixed(2) + " by " + charges.dueStr + ". Tendai will call you."); })
+  .catch(function(){ alert("Thank you " + first + "! Application saved. Total to repay is $" + charges.total.toFixed(2) + " by " + charges.dueStr + ". Tendai will call you."); });
+}
+function loadApps(){
+  var apps = JSON.parse(localStorage.getItem("apps") || "[]");
+  var html = "";
+  if(apps.length==0){ html="<p>No applications yet.</p>"; }
+  else{ apps.reverse().forEach(function(a){ html += "<div style='border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:8px'><b>"+a.name+"</b> - $"+a.amount+"<br>Phone: "+a.phone+"<br>Period: "+a.period+" days<br>Total To Repay: $"+a.total+"<br>Due: "+a.due+"<br><small>"+a.time+"</small></div>"; }); }
+  document.getElementById("appList").innerHTML = html;
+  var last = localStorage.getItem("lastApp");
+  if(last){ document.getElementById("alertText").innerText = last; document.getElementById("myAlert").style.display="block"; }
+}
+function remindMe(){ alert("Okay, I will remind you in 5 minutes to call."); setTimeout(function(){ alert("REMINDER: Call the applicant now!"); }, 5*60*1000); closeAlert(); }
+function closeAlert(){ document.getElementById("myAlert").style.display="none"; }
+</script>
+</body>
+</html>
