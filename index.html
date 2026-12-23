@@ -1,144 +1,224 @@
-
 <!DOCTYPE html>
 <html>
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>aVushtep Micro Finance</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TEMERAIRE GOVMNT HIGH FORTNIGHT TEST RESULTS 2027</title>
 <style>
-body{font-family:Arial;background:#f2f2f2;margin:0;padding:0}
-.header{background:#1a7a3a;color:white;text-align:center;padding:18px 15px}
-.header img{width:120px;height:120px;border-radius:50%;background:white;padding:5px;object-fit:cover}
-.header h1{margin:5px 0 0;font-size:34px}
-.header p{margin:4px 0}
-.card{background:white;margin:15px;padding:18px;border-radius:12px}
-input{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;font-size:16px}
-label{font-weight:bold;font-size:14px}
-.btn{padding:13px 20px;border:none;border-radius:8px;color:white;font-size:16px;cursor:pointer;margin:5px}
-.green{background:#1a7a3a}
-.dark{background:#333}
-#chargesBox{display:none;background:#e8f5e9;border:1px solid #1a7a3a;padding:14px;border-radius:10px;margin:12px 0}
-#myAlert{display:none;background:#fff3cd;border:1px solid #ffcc00;padding:15px;margin:15px;border-radius:10px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff8e1;padding:0}
+.header{background:#7a0000;color:#ffdd00;padding:14px 10px 10px;text-align:center;border-bottom:5px solid #ffdd00}
+.header img{width:100px;height:auto;background:#fff;border-radius:10px;padding:4px;border:3px solid #ffdd00}
+.header h1{font-size:22px;line-height:1.2;margin-top:6px}
+.header h1 span{font-size:13px;color:#fff;font-weight:normal}
+.motto{margin-top:6px;display:inline-block;background:#ffdd00;color:#7a0000;padding:4px 14px;border-radius:20px;font-weight:bold;font-size:12px;letter-spacing:1px}
+.box{max-width:1150px;margin:16px auto;background:#fff;padding:16px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1);border-top:5px solid #7a0000}
+h3{margin-bottom:10px;color:#7a0000}
+label{font-size:13px;font-weight:bold;display:block;margin:10px 0 4px}
+input,select{width:100%;padding:11px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{background:#7a0000;color:#ffdd00;padding:12px;border:none;border-radius:8px;width:100%;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
+button.green{background:#0a7a42;color:#fff} button.grey{background:#555;color:#fff} button.red{background:#c00;color:#fff} button.small{padding:6px 8px;font-size:12px;width:auto;margin:0}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{border:1px solid #ddd;padding:9px;text-align:left;font-size:14px}
+th{background:#7a0000;color:#ffdd00}
+.pass{color:green;font-weight:bold}.fail{color:#c00;font-weight:bold}
+.top-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#fff3cd;padding:10px;border-radius:8px;border:1px solid #ffdd00;font-size:14px}
+.footer{text-align:center;font-size:13px;color:#7a0000;margin:16px 0;font-weight:bold}
+.sub-row{display:grid;grid-template-columns:1fr 110px;gap:6px;align-items:center}
+#error{color:#c00;text-align:center;margin-top:8px;font-weight:bold}
+.badge{display:inline-block;background:#ffdd00;color:#7a0000;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold;border:1px solid #7a0000}
+.level-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.level-btns button{border:2px solid #7a0000;background:#fff;color:#7a0000}
+.level-btns button.active{background:#7a0000;color:#ffdd00}
+.slip-head{text-align:center;color:#7a0000}.slip-head img{width:85px;height:auto;margin-bottom:4px}.slip-head .motto{margin:5px 0 10px}
+.head-wrap{overflow-x:auto}
+.head-table{font-size:11px;border-collapse:collapse}
+.head-table th{font-size:10px;padding:4px 3px;text-align:center;white-space:nowrap;background:#7a0000;color:#ffdd00}
+.head-table td{padding:4px 3px;text-align:center;font-weight:bold;white-space:nowrap}
+.head-table td.name{text-align:left;white-space:nowrap;font-size:12px;padding:4px 6px;min-width:140px}
+.head-table td.mark-A{background:#d4edda}.head-table td.mark-B{background:#d1ecf1}.head-table td.mark-C{background:#fff3cd}.head-table td.mark-D{background:#ffe0b2}.head-table td.mark-E{background:#f8d7da}.head-table td.mark-U{background:#e2e3e5;color:#c00}.head-table td.empty{background:#f8f9fa;color:#ccc;font-weight:normal}
+@page{size:A4 landscape;margin:6mm}
+@media print{body{background:#fff}.no-print{display:none!important}.box{box-shadow:none;margin:0;max-width:100%;border:none;padding:6px}.header{padding:8px}.header img{width:65px}.head-table{font-size:10px}.head-table th,.head-table td{padding:3px 2px}.head-table td.name{font-size:11px}.slip-head img{width:65px}}
 </style>
 </head>
 <body>
+
 <div class="header">
-  <img src="logo.jpg" alt="aVushtep Logo" HEIGHT "125">
-  <h1>aVushtep</h1>
-  <p><b>Micro Finance Loans</b></p>
-  <p>$10 to $500</p>
-  <p>Fast • Fair • Friendly</p>
-  <p>Call Tendai 0775 213 762</p>
+  <img src="logo.jpeg" alt="School Badge">
+  <h1>TEMERAIRE GOVMNT HIGH<br><span>FORTNIGHT TEST RESULTS 2027</span></h1>
+  <div class="motto">★ COMMITTED TO EXCELLENCE ★</div>
 </div>
-<div style="text-align:center;padding:10px">
-  <button class="btn green" onclick="showApply()">Apply for a Loan</button>
-  <button class="btn dark" onclick="askPin()">Owner</button>
-</div>
-<div id="applyPage" class="card">
-  <h2 style="margin-top:0">Apply for a Loan</h2>
-  <label>First Name</label>
-  <input id="a_first" placeholder="e.g. Tanaka">
-  <label>Last Name</label>
-  <input id="a_last" placeholder="e.g. Vushe">
-  <label>Phone Number</label>
-  <input id="a_phone" placeholder="e.g. 0775213744">
-  <label>Amount Needed ($)</label>
-  <input id="a_amount" type="number" placeholder="e.g. 100" oninput="calculateCharges()">
-  <label>Repayment Period (Days)</label>
-  <input id="a_period" type="number" placeholder="e.g. 31" value="31" oninput="calculateCharges()">
-  <div id="chargesBox">
-    <b>Your Loan Charges</b>
-    <p style="margin:6px 0">Loan Amount: $<span id="c_amount">0</span></p>
-    <p style="margin:6px 0">Interest (30% per 31 days): $<span id="c_interest">0</span></p>
-    <hr>
-    <p style="margin:6px 0;font-size:19px"><b>Total To Repay: $<span id="c_total">0</span></b></p>
-    <p style="margin:6px 0;color:#555;font-size:13px">Pay back in <span id="c_days">31</span> days</p>
-    <p style="margin:6px 0;color:#1a7a3a;font-weight:bold;font-size:14px">Due Date: <span id="c_date">-</span></p>
+
+<!-- PARENT LOGIN -->
+<div class="box no-print" id="loginBox" style="max-width:850px">
+  <h3>Parent / Learner Login</h3>
+  <label>Select Level</label>
+  <div class="level-btns">
+    <button type="button" id="btnO" onclick="selectLevel('O Level')">O LEVEL</button>
+    <button type="button" id="btnA" onclick="selectLevel('A Level')">A LEVEL</button>
   </div>
-  <button class="btn green" style="width:100%" onclick="submitApplication()">SEND APPLICATION</button>
-  <p style="text-align:center;color:#555;font-size:14px">Tendai will call you</p>
+  <label>Student ID</label><input id="loginId" placeholder="e.g TEM001">
+  <label>Password</label><input id="loginPass" type="password" placeholder="Enter password">
+  <label style="font-weight:normal;font-size:13px"><input type="checkbox" onclick="togglePass()" style="width:auto"> Show Password</label>
+  <button onclick="login()">View Results</button>
+  <p id="error"></p>
+  <p style="font-size:13px;text-align:center;margin-top:12px">Teacher? <a href="#" onclick="showAdmin();return false;" style="color:#7a0000;font-weight:bold">Teacher</a> &nbsp;|&nbsp; Headmaster? <a href="#" onclick="showHead();return false;" style="color:#7a0000;font-weight:bold">Headmaster</a></p>
 </div>
-<div id="ownerPage" class="card" style="display:none">
-  <h2>Owner</h2>
-  <div id="myAlert">
-    <b>New Application!</b>
-    <p id="alertText"></p>
-    <button class="btn green" onclick="remindMe()">Remind Me in 5 min</button>
-    <button class="btn dark" onclick="closeAlert()">Close</button>
+
+<!-- LEARNER RESULT -->
+<div class="box hidden" id="resultBox" style="max-width:850px">
+  <div class="slip-head">
+    <img src="logo.jpeg" alt="School Badge">
+    <h3 style="margin:0">TEMERAIRE GOVMNT HIGH</h3>
+    <p style="font-size:13px;color:#555">OFFICIAL RESULT SLIP - FORTNIGHT TEST 2027</p>
+    <div class="motto">COMMITTED TO EXCELLENCE</div>
   </div>
-  <div id="appList"></div>
-  <button class="btn dark" onclick="showApply()">Back</button>
+  <div class="top-info" id="studentInfo"></div>
+  <table><thead><tr><th>#</th><th>Subject</th><th>Marks / 100</th><th>Grade</th><th>Remark</th></tr></thead><tbody id="resultTable"></tbody></table>
+  <p id="summary" style="margin-top:15px;font-weight:bold;font-size:16px"></p>
+  <button class="green no-print" onclick="window.print()">Download / Print My Result (PDF)</button>
+  <button class="grey no-print" onclick="logout()">Logout</button>
 </div>
+
+<!-- HEADMASTER -->
+<div class="box hidden" id="headBox">
+  <div class="slip-head">
+    <img src="logo.jpeg" alt="School Badge">
+    <h3 style="margin:0">TEMERAIRE GOVMNT HIGH - HEADMASTER VIEW</h3>
+    <p style="font-size:13px;color:#555">ALL LEARNERS RESULTS - FORTNIGHT TEST 2027</p>
+    <div class="motto">COMMITTED TO EXCELLENCE</div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+    <select id="headFilter" onchange="renderHead()" style="flex:1"><option value="ALL">ALL LEVELS</option><option>O Level</option><option>A Level</option></select>
+    <input id="headSearch" placeholder="Search name..." onkeyup="renderHead()" style="flex:1">
+  </div>
+  <div class="head-wrap" id="headList"></div>
+  <button class="green no-print" onclick="window.print()">Download / Print ALL Results (PDF)</button>
+  <button class="grey no-print" onclick="hideHead()">Logout</button>
+</div>
+
+<!-- HEADMASTER LOGIN -->
+<div class="box hidden no-print" id="headLoginBox" style="max-width:850px">
+  <h3>Headmaster Login</h3>
+  <label>Password</label><input id="headPass" type="password" placeholder="Enter password">
+  <button onclick="headLogin()">View All Learners</button>
+  <p id="headError" style="color:#c00;text-align:center;margin-top:10px;font-weight:bold"></p>
+  <button class="grey" onclick="hideHeadLogin()">Back</button>
+</div>
+
+<!-- TEACHER -->
+<div class="box hidden no-print" id="adminBox" style="max-width:850px">
+  <h3>Teacher</h3>
+  <label>Student ID</label><input id="sId" placeholder="e.g TEM003">
+  <label>Full Name</label><input id="sName" placeholder="e.g VUSHE TENDAI">
+  <label>Level</label><select id="sLevel" onchange="buildSubjectInputs()"><option>O Level</option><option>A Level</option></select>
+  <label>Password</label><input id="sPass" placeholder="Enter password">
+  <label id="subLabel">Subjects - Select ONLY subjects learner wrote. Leave blank if absent. Max 9 for O Level, Max 3 for A Level.</label>
+  <div id="subjectInputs"></div>
+  <button onclick="addStudent()">Save Student</button>
+  <button class="grey" onclick="hideAdmin()">Back</button>
+  <p id="adminMsg" style="margin-top:10px;color:green;font-weight:bold"></p>
+  <h3 style="margin-top:25px">Saved Students</h3>
+  <input id="adminSearch" placeholder="Search name or ID..." onkeyup="renderAdminList()">
+  <div id="adminList"></div>
+  <button class="red" onclick="clearAll()">Remove ALL Students</button>
+</div>
+
+<div class="footer">Powered by aVushtep Technologies - 0775213762</div>
+
 <script>
-var OWNER_PIN = "1820";
-function showApply(){ document.getElementById("applyPage").style.display="block"; document.getElementById("ownerPage").style.display="none"; }
-function askPin(){
-  var pin = prompt("Enter Owner PIN:");
-  if(pin === OWNER_PIN){
-    document.getElementById("applyPage").style.display="none";
-    document.getElementById("ownerPage").style.display="block";
-    loadApps();
-  } else if(pin !== null){
-    alert("Wrong PIN. Only Tendai can open this.");
+const SUBJECTS=["HERITAGE","ART","PESMD","SHONA","COMPUTER SCIENCE","COMBINED SCIENCE","ACCOUNTS","PHYSICS","MATHEMATICS","CHEMISTRY","GEOGRAPHY","HISTORY","BIOLOGY","WOODWORK","ENGLISH","LITERATURE IN ENGLISH"];
+const SHORT={MATHEMATICS:"MATHS",ENGLISH:"ENG",SHONA:"SHONA",COMBINED:"COM SCI","COMBINED SCIENCE":"COM SCI","COMPUTER SCIENCE":"COMP SCI","LITERATURE IN ENGLISH":"LIT ENG",HERITAGE:"HERIT",HISTORY:"HIST",GEOGRAPHY:"GEO",ACCOUNTS:"ACC",PHYSICS:"PHYS",CHEMISTRY:"CHEM",BIOLOGY:"BIO",WOODWORK:"WOOD",ART:"ART",PESMD:"PESMD"};
+function shortName(n){return SHORT[n]||n;}
+let STUDENTS=[
+ {id:"TEM001",name:"VUSHE TENDAI",level:"O Level",password:"8412",subjects:[{name:"MATHEMATICS",mark:78},{name:"ENGLISH",mark:65},{name:"SHONA",mark:72},{name:"COMBINED SCIENCE",mark:68},{name:"HISTORY",mark:70},{name:"GEOGRAPHY",mark:60},{name:"ACCOUNTS",mark:75},{name:"COMPUTER SCIENCE",mark:88},{name:"HERITAGE",mark:64}]},
+ {id:"TEM002",name:"MOYO CHIPO",level:"A Level",password:"7391",subjects:[{name:"MATHEMATICS",mark:82},{name:"PHYSICS",mark:74},{name:"CHEMISTRY",mark:69}]}
+];
+let saved=JSON.parse(localStorage.getItem('temeraire_students')||'[]');
+if(saved.length) STUDENTS=STUDENTS.concat(saved);
+let selectedLevel="O Level";
+function selectLevel(l){selectedLevel=l;document.getElementById('btnO').classList.toggle('active',l==='O Level');document.getElementById('btnA').classList.toggle('active',l==='A Level');}
+selectLevel('O Level');
+function togglePass(){let p=document.getElementById('loginPass');p.type=p.type==="password"?"text":"password";}
+function getGrade(m){m=Number(m);if(m>=70)return 'A';if(m>=60)return 'B';if(m>=50)return 'C';if(m>=41)return 'D';if(m>=31)return 'E';return 'U';}
+function login(){
+  let id=document.getElementById('loginId').value.trim().toUpperCase();
+  let pass=document.getElementById('loginPass').value.trim();
+  let s=STUDENTS.find(x=>x.id.toUpperCase()===id);
+  if(!s){document.getElementById('error').innerText="ID not found.";return;}
+  if(s.password!==pass){document.getElementById('error').innerText="Wrong Password.";return;}
+  if(s.level!==selectedLevel){document.getElementById('error').innerText="This child is "+s.level+". Please click "+s.level+" and try again.";return;}
+  document.getElementById('error').innerText="";
+  document.getElementById('loginBox').classList.add('hidden');
+  document.getElementById('resultBox').classList.remove('hidden');
+  document.getElementById('studentInfo').innerHTML=`<div><b>Name:</b> ${s.name}<br><b>ID:</b> ${s.id}</div><div><b>Level:</b> ${s.level}<br><b>Test:</b> Fortnight 2027<br><span class="badge">${s.level}</span></div>`;
+  let html="",passed=0,failed=0;
+  s.subjects.forEach((sub,i)=>{let g=getGrade(sub.mark);if(sub.mark>=50)passed++;else failed++;let r=sub.mark>=50?'<span class="pass">PASS</span>':'<span class="fail">FAIL</span>';html+=`<tr><td>${i+1}</td><td>${sub.name}</td><td>${sub.mark}</td><td>${g}</td><td>${r}</td></tr>`;});
+  document.getElementById('resultTable').innerHTML=html;
+  document.getElementById('summary').innerHTML=`${passed} PASSED, ${failed} FAILED &nbsp; | &nbsp; ${passed>=Math.ceil(s.subjects.length/2)?'<span class="pass">OVERALL PASS</span>':'<span class="fail">OVERALL FAIL</span>'}`;
+}
+function logout(){document.getElementById('resultBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');document.getElementById('loginId').value="";document.getElementById('loginPass').value="";}
+function showHead(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('headLoginBox').classList.remove('hidden');}
+function hideHeadLogin(){document.getElementById('headLoginBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
+function hideHead(){document.getElementById('headBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
+function headLogin(){
+  if(document.getElementById('headPass').value!=="HEAD2027"){document.getElementById('headError').innerText="Wrong Password";return;}
+  document.getElementById('headError').innerText="";document.getElementById('headPass').value="";
+  document.getElementById('headLoginBox').classList.add('hidden');document.getElementById('headBox').classList.remove('hidden');renderHead();
+}
+function renderHead(){
+  let lvl=document.getElementById('headFilter').value;
+  let q=(document.getElementById('headSearch').value||"").toLowerCase();
+  let list=STUDENTS.filter(s=>(lvl==="ALL"||s.level===lvl)&&(s.name+" "+s.id).toLowerCase().includes(q));
+  let cols=[];
+  SUBJECTS.forEach(sub=>{ if(list.some(s=>s.subjects.some(x=>x.name===sub))) cols.push(sub); });
+  let h='<table class="head-table"><tr><th>LEARNER NAME</th>';
+  cols.forEach(c=>{ h+=`<th>${shortName(c)}</th>`; });
+  h+='</tr>';
+  list.forEach((s)=>{
+    h+=`<tr><td class="name">${s.name}</td>`;
+    cols.forEach(c=>{
+      let found=s.subjects.find(x=>x.name===c);
+      if(!found) h+=`<td class="empty">-</td>`;
+      else { let g=getGrade(found.mark); h+=`<td class="mark-${g}">${found.mark}</td>`; }
+    });
+    h+='</tr>';
+  });
+  h+='</table><p style="margin-top:8px;font-weight:bold;font-size:12px">Total Learners: '+list.length+'</p>';
+  document.getElementById('headList').innerHTML=h;
+}
+function showAdmin(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('adminBox').classList.remove('hidden');buildSubjectInputs();renderAdminList();}
+function hideAdmin(){document.getElementById('adminBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
+function subjectOptions(sel){let o='<option value="">-- Leave blank if absent / not wrote --</option>';SUBJECTS.forEach(s=>{o+=`<option value="${s}" ${s===sel?'selected':''}>${s}</option>`});return o;}
+function buildSubjectInputs(){let lvl=document.getElementById('sLevel').value;let count=lvl==="A Level"?3:9;document.getElementById('subLabel').innerText=`Subjects - Select ONLY subjects learner wrote. Leave blank if absent. Max ${count} for ${lvl}.`;let h="";for(let i=0;i<count;i++){h+=`<div class="sub-row"><select id="subName${i}">${subjectOptions('')}</select><input id="subMark${i}" type="number" min="0" max="100" placeholder="/100"></div>`;}document.getElementById('subjectInputs').innerHTML=h;}
+function addStudent(){
+  let lvl=document.getElementById('sLevel').value;let count=lvl==="A Level"?3:9;let subs=[];
+  for(let i=0;i<count;i++){
+    let n=document.getElementById('subName'+i).value;
+    let mVal=document.getElementById('subMark'+i).value;
+    if(!n) continue; // ★ SKIP BLANK - ABSENT / DID NOT WRITE ★
+    let m=Number(mVal||0);
+    subs.push({name:n,mark:m});
   }
+  if(subs.length===0){alert('Please select at least 1 subject the learner wrote.');return;}
+  let id=document.getElementById('sId').value.trim().toUpperCase();
+  let pw=document.getElementById('sPass').value.trim();
+  let st={id:id,name:document.getElementById('sName').value.trim().toUpperCase(),level:lvl,password:pw,subjects:subs};
+  if(!st.id||!st.name||!pw){alert('Enter ID, Name and Password');return;}
+  if(pw.toUpperCase()===id){alert('Password cannot be same as ID.');return;}
+  if(STUDENTS.some(x=>x.password===pw)){alert('Password already used. Use a different password.');return;}
+  if(STUDENTS.some(x=>x.id===st.id)){alert('ID already exists.');return;}
+  STUDENTS.push(st);saved.push(st);localStorage.setItem('temeraire_students',JSON.stringify(saved));
+  try{ renderHead(); }catch(e){}
+  try{ renderAdminList(); }catch(e){}
+  document.getElementById('adminMsg').innerText="Saved! "+subs.length+" subjects saved. ID: "+st.id+" | Password: "+st.password;
+  document.getElementById('sId').value="";document.getElementById('sName').value="";document.getElementById('sPass').value="";buildSubjectInputs();
 }
-function calculateCharges(){
-  var amount = parseFloat(document.getElementById("a_amount").value) || 0;
-  var days = parseInt(document.getElementById("a_period").value) || 31;
-  var interest = amount * 0.30 * (days / 31);
-  var total = amount + interest;
-  var due = new Date(); due.setDate(due.getDate() + days); var dueStr = due.toDateString();
-  if(amount > 0){
-    document.getElementById("chargesBox").style.display="block";
-    document.getElementById("c_amount").innerText = amount.toFixed(2);
-    document.getElementById("c_interest").innerText = interest.toFixed(2);
-    document.getElementById("c_total").innerText = total.toFixed(2);
-    document.getElementById("c_days").innerText = days;
-    document.getElementById("c_date").innerText = dueStr;
-  } else { document.getElementById("chargesBox").style.display="none"; }
-  return {interest:interest, total:total, dueStr:dueStr};
-}
-function submitApplication(){
-  var first = document.getElementById("a_first").value.trim();
-  var last = document.getElementById("a_last").value.trim();
-  var phone = document.getElementById("a_phone").value.trim();
-  var amount = document.getElementById("a_amount").value.trim();
-  var period = document.getElementById("a_period").value.trim();
-  if(!first || !phone || !amount){ alert("Please fill First Name, Phone and Amount"); return; }
-  var charges = calculateCharges();
-  var msg = "NEW LOAN APPLICATION - aVushtep\n\nName: " + first + " " + last + "\nPhone: " + phone + "\nAmount: $" + amount + "\nPeriod: " + period + " days\nInterest (30% per 31 days): $" + charges.interest.toFixed(2) + "\nTotal To Repay: $" + charges.total.toFixed(2) + "\nDue Date: " + charges.dueStr;
-  var apps = JSON.parse(localStorage.getItem("apps") || "[]");
-  apps.push({name:first+" "+last, phone:phone, amount:amount, period:period, interest:charges.interest.toFixed(2), total:charges.total.toFixed(2), due:charges.dueStr, time:new Date().toLocaleString()});
-  localStorage.setItem("apps", JSON.stringify(apps)); localStorage.setItem("lastApp", msg);
-  fetch("https://formsubmit.co/ajax/Tendaipvushe@gmail.com", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
-    body: JSON.stringify({
-      subject: "NEW LOAN APPLICATION - " + first + " " + last + " $" + amount,
-      name: first + " " + last,
-      phone: phone,
-      amount: "$" + amount,
-      period: period + " days",
-      interest: "$" + charges.interest.toFixed(2),
-      total_to_repay: "$" + charges.total.toFixed(2),
-      due_date: charges.dueStr,
-      message: msg,
-      _template: "table",
-      _captcha: "false"
-    })
-  }).then(function(){ alert("Thank you " + first + "! Application sent. Total to repay is $" + charges.total.toFixed(2) + " by " + charges.dueStr + ". Tendai will call you."); })
-  .catch(function(){ alert("Thank you " + first + "! Application saved. Total to repay is $" + charges.total.toFixed(2) + " by " + charges.dueStr + ". Tendai will call you."); });
-}
-function loadApps(){
-  var apps = JSON.parse(localStorage.getItem("apps") || "[]");
-  var html = "";
-  if(apps.length==0){ html="<p>No applications yet.</p>"; }
-  else{ apps.reverse().forEach(function(a){ html += "<div style='border:1px solid #ddd;padding:10px;margin:8px 0;border-radius:8px'><b>"+a.name+"</b> - $"+a.amount+"<br>Phone: "+a.phone+"<br>Period: "+a.period+" days<br>Total To Repay: $"+a.total+"<br>Due: "+a.due+"<br><small>"+a.time+"</small></div>"; }); }
-  document.getElementById("appList").innerHTML = html;
-  var last = localStorage.getItem("lastApp");
-  if(last){ document.getElementById("alertText").innerText = last; document.getElementById("myAlert").style.display="block"; }
-}
-function remindMe(){ alert("Okay, I will remind you in 5 minutes to call."); setTimeout(function(){ alert("REMINDER: Call the applicant now!"); }, 5*60*1000); closeAlert(); }
-function closeAlert(){ document.getElementById("myAlert").style.display="none"; }
+function renderAdminList(){let q=(document.getElementById('adminSearch').value||"").toLowerCase();let list=STUDENTS.filter(s=>(s.name+" "+s.id).toLowerCase().includes(q));let h='<table><tr><th>ID</th><th>Name</th><th>Level</th><th>Password</th><th>Action</th></tr>';list.forEach(s=>{h+=`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.level}</td><td>${s.password}</td><td><button class="small red" onclick="removeStudent('${s.id}')">Remove ✕</button></td></tr>`});h+='</table><p style="margin-top:8px;font-weight:bold">Total: '+list.length+'</p>';document.getElementById('adminList').innerHTML=h;}
+function removeStudent(id){if(!confirm('Remove '+id+' ?'))return;STUDENTS=STUDENTS.filter(x=>x.id!==id);saved=saved.filter(x=>x.id!==id);localStorage.setItem('temeraire_students',JSON.stringify(saved));try{renderHead();}catch(e){}renderAdminList();}
+function clearAll(){if(!confirm('Remove ALL students?'))return;STUDENTS=[];saved=[];localStorage.removeItem('temeraire_students');try{renderHead();}catch(e){}renderAdminList();}
+buildSubjectInputs();
 </script>
 </body>
 </html>
