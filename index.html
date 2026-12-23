@@ -31,6 +31,9 @@ th{background:#7a0000;color:#ffdd00}
 .level-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
 .level-btns button{border:2px solid #7a0000;background:#fff;color:#7a0000}
 .level-btns button.active{background:#7a0000;color:#ffdd00}
+.fort-btns{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:8px 0}
+.fort-btns button{border:2px solid #7a0000;background:#fff;color:#7a0000;padding:10px;font-size:13px}
+.fort-btns button.active{background:#ffdd00;color:#7a0000}
 .slip-head{text-align:center;color:#7a0000}.slip-head img{width:85px;height:auto;margin-bottom:4px}.slip-head .motto{margin:5px 0 10px}
 .head-wrap{overflow-x:auto}
 .head-table{font-size:11px;border-collapse:collapse}
@@ -58,6 +61,13 @@ th{background:#7a0000;color:#ffdd00}
     <button type="button" id="btnO" onclick="selectLevel('O Level')">O LEVEL</button>
     <button type="button" id="btnA" onclick="selectLevel('A Level')">A LEVEL</button>
   </div>
+  <label>Select Fortnight</label>
+  <div class="fort-btns">
+    <button type="button" id="fortBtn1" onclick="selectFort('1')">FORTNIGHT 1</button>
+    <button type="button" id="fortBtn2" onclick="selectFort('2')">FORTNIGHT 2</button>
+    <button type="button" id="fortBtn3" onclick="selectFort('3')">FORTNIGHT 3</button>
+    <button type="button" id="fortBtn4" onclick="selectFort('4')">FORTNIGHT 4</button>
+  </div>
   <label>Student ID</label><input id="loginId" placeholder="e.g TEM001">
   <label>Password</label><input id="loginPass" type="password" placeholder="Enter password">
   <label style="font-weight:normal;font-size:13px"><input type="checkbox" onclick="togglePass()" style="width:auto"> Show Password</label>
@@ -71,7 +81,7 @@ th{background:#7a0000;color:#ffdd00}
   <div class="slip-head">
     <img src="logo.jpeg" alt="School Badge">
     <h3 style="margin:0">TEMERAIRE GOVMNT HIGH</h3>
-    <p style="font-size:13px;color:#555">OFFICIAL RESULT SLIP - FORTNIGHT TEST 2027</p>
+    <p style="font-size:13px;color:#555" id="slipFortnight">OFFICIAL RESULT SLIP - FORTNIGHT 1 TEST 2027</p>
     <div class="motto">COMMITTED TO EXCELLENCE</div>
   </div>
   <div class="top-info" id="studentInfo"></div>
@@ -86,10 +96,11 @@ th{background:#7a0000;color:#ffdd00}
   <div class="slip-head">
     <img src="logo.jpeg" alt="School Badge">
     <h3 style="margin:0">TEMERAIRE GOVMNT HIGH - HEADMASTER VIEW</h3>
-    <p style="font-size:13px;color:#555">ALL LEARNERS RESULTS - FORTNIGHT TEST 2027</p>
+    <p style="font-size:13px;color:#555" id="headFortnightTitle">ALL LEARNERS RESULTS - FORTNIGHT 1 TEST 2027</p>
     <div class="motto">COMMITTED TO EXCELLENCE</div>
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+    <select id="headFort" onchange="renderHead()"><option value="1">FORTNIGHT 1</option><option value="2">FORTNIGHT 2</option><option value="3">FORTNIGHT 3</option><option value="4">FORTNIGHT 4</option></select>
     <select id="headFilter" onchange="renderHead()" style="flex:1"><option value="ALL">ALL LEVELS</option><option>O Level</option><option>A Level</option></select>
     <input id="headSearch" placeholder="Search name..." onkeyup="renderHead()" style="flex:1">
   </div>
@@ -114,12 +125,15 @@ th{background:#7a0000;color:#ffdd00}
   <label>Full Name</label><input id="sName" placeholder="e.g VUSHE TENDAI">
   <label>Level</label><select id="sLevel" onchange="buildSubjectInputs()"><option>O Level</option><option>A Level</option></select>
   <label>Password</label><input id="sPass" placeholder="Enter password">
-  <label id="subLabel">Subjects - Select ONLY subjects learner wrote. Leave blank if absent. Max 9 for O Level, Max 3 for A Level.</label>
+  <label>Select Fortnight - Which test are you entering?</label>
+  <select id="sFort"><option value="1">FORTNIGHT 1</option><option value="2">FORTNIGHT 2</option><option value="3">FORTNIGHT 3</option><option value="4">FORTNIGHT 4</option></select>
+  <label id="subLabel">Subjects - Select ONLY subjects learner wrote. Leave blank if absent.</label>
   <div id="subjectInputs"></div>
   <button onclick="addStudent()">Save Student</button>
   <button class="grey" onclick="hideAdmin()">Back</button>
   <p id="adminMsg" style="margin-top:10px;color:green;font-weight:bold"></p>
   <h3 style="margin-top:25px">Saved Students</h3>
+  <p style="font-size:12px;color:#555">Tip: To enter Fortnight 2 for same learner, use SAME ID + SAME Name + SAME Password, select FORTNIGHT 2, enter new marks, Save. It will NOT delete Fortnight 1.</p>
   <input id="adminSearch" placeholder="Search name or ID..." onkeyup="renderAdminList()">
   <div id="adminList"></div>
   <button class="red" onclick="clearAll()">Remove ALL Students</button>
@@ -131,17 +145,38 @@ th{background:#7a0000;color:#ffdd00}
 const SUBJECTS=["HERITAGE","ART","PESMD","SHONA","COMPUTER SCIENCE","COMBINED SCIENCE","ACCOUNTS","PHYSICS","MATHEMATICS","CHEMISTRY","GEOGRAPHY","HISTORY","BIOLOGY","WOODWORK","ENGLISH","LITERATURE IN ENGLISH"];
 const SHORT={MATHEMATICS:"MATHS",ENGLISH:"ENG",SHONA:"SHONA",COMBINED:"COM SCI","COMBINED SCIENCE":"COM SCI","COMPUTER SCIENCE":"COMP SCI","LITERATURE IN ENGLISH":"LIT ENG",HERITAGE:"HERIT",HISTORY:"HIST",GEOGRAPHY:"GEO",ACCOUNTS:"ACC",PHYSICS:"PHYS",CHEMISTRY:"CHEM",BIOLOGY:"BIO",WOODWORK:"WOOD",ART:"ART",PESMD:"PESMD"};
 function shortName(n){return SHORT[n]||n;}
+
+// ★ NEW FORMAT: results = { "1":[...], "2":[...], "3":[...], "4":[...] } ★
+// Example: TEM001 has Fortnight 1 marks. Fortnight 2,3,4 are empty for now.
 let STUDENTS=[
- {id:"TEM001",name:"VUSHE TENDAI",level:"O Level",password:"8412",subjects:[{name:"MATHEMATICS",mark:78},{name:"ENGLISH",mark:65},{name:"SHONA",mark:72},{name:"COMBINED SCIENCE",mark:68},{name:"HISTORY",mark:70},{name:"GEOGRAPHY",mark:60},{name:"ACCOUNTS",mark:75},{name:"COMPUTER SCIENCE",mark:88},{name:"HERITAGE",mark:64}]},
- {id:"TEM002",name:"MOYO CHIPO",level:"A Level",password:"7391",subjects:[{name:"MATHEMATICS",mark:82},{name:"PHYSICS",mark:74},{name:"CHEMISTRY",mark:69}]}
+ {id:"TEM001",name:"VUSHE TENDAI",level:"O Level",password:"8412",results:{
+   "1":[{name:"MATHEMATICS",mark:78},{name:"ENGLISH",mark:65},{name:"SHONA",mark:72},{name:"COMBINED SCIENCE",mark:68},{name:"HISTORY",mark:70},{name:"GEOGRAPHY",mark:60},{name:"ACCOUNTS",mark:75},{name:"COMPUTER SCIENCE",mark:88},{name:"HERITAGE",mark:64}],
+   "2":[], "3":[], "4":[]
+ }},
+ {id:"TEM002",name:"MOYO CHIPO",level:"A Level",password:"7391",results:{
+   "1":[{name:"MATHEMATICS",mark:82},{name:"PHYSICS",mark:74},{name:"CHEMISTRY",mark:69}],
+   "2":[], "3":[], "4":[]
+ }}
 ];
-let saved=JSON.parse(localStorage.getItem('temeraire_students')||'[]');
-if(saved.length) STUDENTS=STUDENTS.concat(saved);
+let saved=JSON.parse(localStorage.getItem('temeraire_students_v2')||'[]');
+// Merge saved (v2) - if saved student uses old format, convert
+saved.forEach(s=>{ if(s.subjects && !s.results){ s.results={"1":s.subjects,"2":[],"3":[],"4":[]}; delete s.subjects; } });
+if(saved.length){
+  saved.forEach(ns=>{
+    let ex=STUDENTS.find(x=>x.id===ns.id);
+    if(ex){ ["1","2","3","4"].forEach(f=>{ if(ns.results && ns.results[f] && ns.results[f].length) ex.results[f]=ns.results[f]; }); }
+    else STUDENTS.push(ns);
+  });
+}
+
 let selectedLevel="O Level";
+let selectedFort="1";
 function selectLevel(l){selectedLevel=l;document.getElementById('btnO').classList.toggle('active',l==='O Level');document.getElementById('btnA').classList.toggle('active',l==='A Level');}
-selectLevel('O Level');
+function selectFort(f){selectedFort=f;["1","2","3","4"].forEach(n=>{document.getElementById('fortBtn'+n).classList.toggle('active',n===f);});}
+selectLevel('O Level'); selectFort('1');
 function togglePass(){let p=document.getElementById('loginPass');p.type=p.type==="password"?"text":"password";}
 function getGrade(m){m=Number(m);if(m>=70)return 'A';if(m>=60)return 'B';if(m>=50)return 'C';if(m>=41)return 'D';if(m>=31)return 'E';return 'U';}
+
 function login(){
   let id=document.getElementById('loginId').value.trim().toUpperCase();
   let pass=document.getElementById('loginPass').value.trim();
@@ -149,16 +184,20 @@ function login(){
   if(!s){document.getElementById('error').innerText="ID not found.";return;}
   if(s.password!==pass){document.getElementById('error').innerText="Wrong Password.";return;}
   if(s.level!==selectedLevel){document.getElementById('error').innerText="This child is "+s.level+". Please click "+s.level+" and try again.";return;}
+  let subs=(s.results && s.results[selectedFort]) || [];
+  if(!subs.length){document.getElementById('error').innerText="No results yet for FORTNIGHT "+selectedFort+" for "+s.name+". Teacher has not entered them yet.";return;}
   document.getElementById('error').innerText="";
   document.getElementById('loginBox').classList.add('hidden');
   document.getElementById('resultBox').classList.remove('hidden');
-  document.getElementById('studentInfo').innerHTML=`<div><b>Name:</b> ${s.name}<br><b>ID:</b> ${s.id}</div><div><b>Level:</b> ${s.level}<br><b>Test:</b> Fortnight 2027<br><span class="badge">${s.level}</span></div>`;
+  document.getElementById('slipFortnight').innerText="OFFICIAL RESULT SLIP - FORTNIGHT "+selectedFort+" TEST 2027";
+  document.getElementById('studentInfo').innerHTML=`<div><b>Name:</b> ${s.name}<br><b>ID:</b> ${s.id}</div><div><b>Level:</b> ${s.level}<br><b>Fortnight:</b> ${selectedFort}<br><b>Test:</b> Fortnight ${selectedFort} 2027<br><span class="badge">${s.level}</span></div>`;
   let html="",passed=0,failed=0;
-  s.subjects.forEach((sub,i)=>{let g=getGrade(sub.mark);if(sub.mark>=50)passed++;else failed++;let r=sub.mark>=50?'<span class="pass">PASS</span>':'<span class="fail">FAIL</span>';html+=`<tr><td>${i+1}</td><td>${sub.name}</td><td>${sub.mark}</td><td>${g}</td><td>${r}</td></tr>`;});
+  subs.forEach((sub,i)=>{let g=getGrade(sub.mark);if(sub.mark>=50)passed++;else failed++;let r=sub.mark>=50?'<span class="pass">PASS</span>':'<span class="fail">FAIL</span>';html+=`<tr><td>${i+1}</td><td>${sub.name}</td><td>${sub.mark}</td><td>${g}</td><td>${r}</td></tr>`;});
   document.getElementById('resultTable').innerHTML=html;
-  document.getElementById('summary').innerHTML=`${passed} PASSED, ${failed} FAILED &nbsp; | &nbsp; ${passed>=Math.ceil(s.subjects.length/2)?'<span class="pass">OVERALL PASS</span>':'<span class="fail">OVERALL FAIL</span>'}`;
+  document.getElementById('summary').innerHTML=`${passed} PASSED, ${failed} FAILED &nbsp; | &nbsp; ${passed>=Math.ceil(subs.length/2)?'<span class="pass">OVERALL PASS</span>':'<span class="fail">OVERALL FAIL</span>'}`;
 }
 function logout(){document.getElementById('resultBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');document.getElementById('loginId').value="";document.getElementById('loginPass').value="";}
+
 function showHead(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('headLoginBox').classList.remove('hidden');}
 function hideHeadLogin(){document.getElementById('headLoginBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
 function hideHead(){document.getElementById('headBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
@@ -168,56 +207,91 @@ function headLogin(){
   document.getElementById('headLoginBox').classList.add('hidden');document.getElementById('headBox').classList.remove('hidden');renderHead();
 }
 function renderHead(){
+  let fort=document.getElementById('headFort').value;
   let lvl=document.getElementById('headFilter').value;
   let q=(document.getElementById('headSearch').value||"").toLowerCase();
-  let list=STUDENTS.filter(s=>(lvl==="ALL"||s.level===lvl)&&(s.name+" "+s.id).toLowerCase().includes(q));
+  document.getElementById('headFortnightTitle').innerText="ALL LEARNERS RESULTS - FORTNIGHT "+fort+" TEST 2027";
+  let list=STUDENTS.filter(s=>(lvl==="ALL"||s.level===lvl)&&(s.name+" "+s.id).toLowerCase().includes(q)).filter(s=>s.results && s.results[fort] && s.results[fort].length);
   let cols=[];
-  SUBJECTS.forEach(sub=>{ if(list.some(s=>s.subjects.some(x=>x.name===sub))) cols.push(sub); });
+  SUBJECTS.forEach(sub=>{ if(list.some(s=>s.results[fort].some(x=>x.name===sub))) cols.push(sub); });
+  if(!list.length){ document.getElementById('headList').innerHTML='<p style="margin-top:12px;font-weight:bold">No results yet for FORTNIGHT '+fort+'.</p>'; return; }
   let h='<table class="head-table"><tr><th>LEARNER NAME</th>';
   cols.forEach(c=>{ h+=`<th>${shortName(c)}</th>`; });
   h+='</tr>';
   list.forEach((s)=>{
     h+=`<tr><td class="name">${s.name}</td>`;
     cols.forEach(c=>{
-      let found=s.subjects.find(x=>x.name===c);
+      let found=s.results[fort].find(x=>x.name===c);
       if(!found) h+=`<td class="empty">-</td>`;
       else { let g=getGrade(found.mark); h+=`<td class="mark-${g}">${found.mark}</td>`; }
     });
     h+='</tr>';
   });
-  h+='</table><p style="margin-top:8px;font-weight:bold;font-size:12px">Total Learners: '+list.length+'</p>';
+  h+='</table><p style="margin-top:8px;font-weight:bold;font-size:12px">Total Learners (Fortnight '+fort+'): '+list.length+'</p>';
   document.getElementById('headList').innerHTML=h;
 }
+
 function showAdmin(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('adminBox').classList.remove('hidden');buildSubjectInputs();renderAdminList();}
 function hideAdmin(){document.getElementById('adminBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
 function subjectOptions(sel){let o='<option value="">-- Leave blank if absent / not wrote --</option>';SUBJECTS.forEach(s=>{o+=`<option value="${s}" ${s===sel?'selected':''}>${s}</option>`});return o;}
 function buildSubjectInputs(){let lvl=document.getElementById('sLevel').value;let count=lvl==="A Level"?3:9;document.getElementById('subLabel').innerText=`Subjects - Select ONLY subjects learner wrote. Leave blank if absent. Max ${count} for ${lvl}.`;let h="";for(let i=0;i<count;i++){h+=`<div class="sub-row"><select id="subName${i}">${subjectOptions('')}</select><input id="subMark${i}" type="number" min="0" max="100" placeholder="/100"></div>`;}document.getElementById('subjectInputs').innerHTML=h;}
+
+function saveAll(){
+  // Save only the students that were added/updated in this browser, in v2 format
+  localStorage.setItem('temeraire_students_v2', JSON.stringify(saved));
+}
 function addStudent(){
   let lvl=document.getElementById('sLevel').value;let count=lvl==="A Level"?3:9;let subs=[];
   for(let i=0;i<count;i++){
     let n=document.getElementById('subName'+i).value;
     let mVal=document.getElementById('subMark'+i).value;
-    if(!n) continue; // ★ SKIP BLANK - ABSENT / DID NOT WRITE ★
-    let m=Number(mVal||0);
-    subs.push({name:n,mark:m});
+    if(!n) continue;
+    subs.push({name:n,mark:Number(mVal||0)});
   }
   if(subs.length===0){alert('Please select at least 1 subject the learner wrote.');return;}
   let id=document.getElementById('sId').value.trim().toUpperCase();
   let pw=document.getElementById('sPass').value.trim();
-  let st={id:id,name:document.getElementById('sName').value.trim().toUpperCase(),level:lvl,password:pw,subjects:subs};
-  if(!st.id||!st.name||!pw){alert('Enter ID, Name and Password');return;}
+  let fort=document.getElementById('sFort').value;
+  let name=document.getElementById('sName').value.trim().toUpperCase();
+  if(!id||!name||!pw){alert('Enter ID, Name and Password');return;}
   if(pw.toUpperCase()===id){alert('Password cannot be same as ID.');return;}
-  if(STUDENTS.some(x=>x.password===pw)){alert('Password already used. Use a different password.');return;}
-  if(STUDENTS.some(x=>x.id===st.id)){alert('ID already exists.');return;}
-  STUDENTS.push(st);saved.push(st);localStorage.setItem('temeraire_students',JSON.stringify(saved));
+
+  let existing=STUDENTS.find(x=>x.id===id);
+  if(existing){
+    // Same learner, new fortnight - keep same password, update only that fortnight
+    if(existing.password!==pw){ alert('This ID already exists. Use the SAME password as before for '+id+' : '+existing.password); return; }
+    if(!existing.results) existing.results={"1":[],"2":[],"3":[],"4":[]};
+    existing.results[fort]=subs;
+    existing.name=name; existing.level=lvl;
+    // update saved copy too
+    let sSaved=saved.find(x=>x.id===id);
+    if(sSaved){ if(!sSaved.results) sSaved.results={"1":[],"2":[],"3":[],"4":[]}; sSaved.results[fort]=subs; }
+    else saved.push({id:id,name:name,level:lvl,password:pw,results:existing.results});
+  } else {
+    if(STUDENTS.some(x=>x.password===pw)){alert('Password already used. Use a different password.');return;}
+    let results={"1":[],"2":[],"3":[],"4":[]}; results[fort]=subs;
+    let st={id:id,name:name,level:lvl,password:pw,results:results};
+    STUDENTS.push(st); saved.push(st);
+  }
+  saveAll();
   try{ renderHead(); }catch(e){}
   try{ renderAdminList(); }catch(e){}
-  document.getElementById('adminMsg').innerText="Saved! "+subs.length+" subjects saved. ID: "+st.id+" | Password: "+st.password;
+  document.getElementById('adminMsg').innerText="Saved! FORTNIGHT "+fort+" saved for "+name+". Fortnight 1,2,3,4 are kept separate. ID: "+id+" | Password: "+pw;
   document.getElementById('sId').value="";document.getElementById('sName').value="";document.getElementById('sPass').value="";buildSubjectInputs();
 }
-function renderAdminList(){let q=(document.getElementById('adminSearch').value||"").toLowerCase();let list=STUDENTS.filter(s=>(s.name+" "+s.id).toLowerCase().includes(q));let h='<table><tr><th>ID</th><th>Name</th><th>Level</th><th>Password</th><th>Action</th></tr>';list.forEach(s=>{h+=`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.level}</td><td>${s.password}</td><td><button class="small red" onclick="removeStudent('${s.id}')">Remove ✕</button></td></tr>`});h+='</table><p style="margin-top:8px;font-weight:bold">Total: '+list.length+'</p>';document.getElementById('adminList').innerHTML=h;}
-function removeStudent(id){if(!confirm('Remove '+id+' ?'))return;STUDENTS=STUDENTS.filter(x=>x.id!==id);saved=saved.filter(x=>x.id!==id);localStorage.setItem('temeraire_students',JSON.stringify(saved));try{renderHead();}catch(e){}renderAdminList();}
-function clearAll(){if(!confirm('Remove ALL students?'))return;STUDENTS=[];saved=[];localStorage.removeItem('temeraire_students');try{renderHead();}catch(e){}renderAdminList();}
+function renderAdminList(){
+  let q=(document.getElementById('adminSearch').value||"").toLowerCase();
+  let list=STUDENTS.filter(s=>(s.name+" "+s.id).toLowerCase().includes(q));
+  let h='<table><tr><th>ID</th><th>Name</th><th>Level</th><th>Password</th><th>F1</th><th>F2</th><th>F3</th><th>F4</th><th>Action</th></tr>';
+  list.forEach(s=>{
+    let c=(f)=> (s.results && s.results[f] && s.results[f].length) ? "✅ "+s.results[f].length : "—";
+    h+=`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.level}</td><td>${s.password}</td><td>${c("1")}</td><td>${c("2")}</td><td>${c("3")}</td><td>${c("4")}</td><td><button class="small red" onclick="removeStudent('${s.id}')">Remove ✕</button></td></tr>`;
+  });
+  h+='</table><p style="margin-top:8px;font-weight:bold">Total: '+list.length+'</p>';
+  document.getElementById('adminList').innerHTML=h;
+}
+function removeStudent(id){if(!confirm('Remove '+id+' ? This removes ALL Fortnights for this learner.'))return;STUDENTS=STUDENTS.filter(x=>x.id!==id);saved=saved.filter(x=>x.id!==id);saveAll();try{renderHead();}catch(e){}renderAdminList();}
+function clearAll(){if(!confirm('Remove ALL students and ALL Fortnights?'))return;STUDENTS=[];saved=[];localStorage.removeItem('temeraire_students_v2');try{renderHead();}catch(e){}renderAdminList();}
 buildSubjectInputs();
 </script>
 </body>
