@@ -191,7 +191,7 @@ function drawSlip(doc,img,student,fort){
  doc.text(isA?st.pts+' POINTS':st.passed+' SUBJECTS PASSED',W/2,y+9,{align:'center'});
  doc.setDrawColor(255,221,0);doc.line(30,H-24,W-30,H-24);
  doc.setTextColor(122,0,0);doc.setFontSize(10);
- doc.text('Powered by aVushtep Technologies © 2026',W/2,H-17,{align:'center'});
+ doc.text('Powered by aVushtep Technologies 0775213762 © 2026',W/2,H-17,{align:'center'});
 }
 function downloadPDF(){loadLogo(img=>{const {jsPDF}=window.jspdf,doc=new jsPDF('p','mm','a4');drawSlip(doc,img,current,currentFort);doc.save(current.name+'-Fortnight'+currentFort+'.pdf')})}
 function downloadAllSlips(){
