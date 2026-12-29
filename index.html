@@ -1,298 +1,264 @@
 <!DOCTYPE html>
-<html>
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TEMERAIRE GOVMNT HIGH FORTNIGHT TEST RESULTS 2027</title>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Temeraire Government High Fortnight Results 2027</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#fff8e1;padding:0}
-.header{background:#7a0000;color:#ffdd00;padding:14px 10px 10px;text-align:center;border-bottom:5px solid #ffdd00}
-.header img{width:100px;height:auto;background:#fff;border-radius:10px;padding:4px;border:3px solid #ffdd00}
-.header h1{font-size:22px;line-height:1.2;margin-top:6px}
-.header h1 span{font-size:13px;color:#fff;font-weight:normal}
-.motto{margin-top:6px;display:inline-block;background:#ffdd00;color:#7a0000;padding:4px 14px;border-radius:20px;font-weight:bold;font-size:12px;letter-spacing:1px}
-.box{max-width:1150px;margin:16px auto;background:#fff;padding:16px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.1);border-top:5px solid #7a0000}
-h3{margin-bottom:10px;color:#7a0000}
+body{background:#fff8e1;color:#111;font-size:15px;line-height:1.45}
+.header{background:#7a0000;color:#ffdd00;padding:14px 10px;text-align:center;border-bottom:4px solid #ffdd00}
+.header img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;border:3px solid #ffdd00}
+.header h1{font-size:18px;line-height:1.25;margin-top:6px}
+.header span{font-size:11px;color:#fff;letter-spacing:1px}
+.motto{margin-top:7px;display:inline-block;background:#ffdd00;color:#7a0000;padding:4px 11px;border-radius:20px;font-weight:bold;font-size:10px}
+main{width:100%;max-width:520px;margin:0 auto;padding:10px}
+.box{background:#fff;padding:14px;border-radius:14px;box-shadow:0 2px 10px #0002;border-top:5px solid #7a0000;margin-bottom:12px}
+#slip{border:3px double #7a0000;outline:1px solid #ffdd00;outline-offset:-8px;padding:18px 12px 12px;border-radius:6px;background:#fff}
+.slip-footer{text-align:center;font-size:11px;color:#7a0000;font-weight:bold;margin-top:14px;padding-top:9px;border-top:1px solid #ffdd00}
+h3{color:#7a0000;margin-bottom:10px;font-size:16px}
 label{font-size:13px;font-weight:bold;display:block;margin:10px 0 4px}
-input,select{width:100%;padding:11px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;font-size:15px}
-button{background:#7a0000;color:#ffdd00;padding:12px;border:none;border-radius:8px;width:100%;font-size:15px;font-weight:bold;cursor:pointer;margin-top:8px}
-button.green{background:#0a7a42;color:#fff} button.grey{background:#555;color:#fff} button.red{background:#c00;color:#fff} button.small{padding:6px 8px;font-size:12px;width:auto;margin:0}
-.hidden{display:none}
-table{width:100%;border-collapse:collapse;margin-top:12px}
-th,td{border:1px solid #ddd;padding:9px;text-align:left;font-size:14px}
+input,select,textarea{width:100%;padding:13px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;margin-bottom:8px;background:#fff}
+textarea{min-height:76px}
+button{background:#7a0000;color:#ffdd00;padding:14px 10px;border:0;border-radius:10px;width:100%;font-size:15px;font-weight:bold;cursor:pointer;min-height:50px;margin-top:8px}
+.green{background:#0a7a42;color:#fff}.grey{background:#555;color:#fff}.red{background:#c00;color:#fff}.blue{background:#0b3d91;color:#fff}
+.btn-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.btn-row button{width:auto;padding:11px 2px;font-size:11px;min-height:46px;margin:0;line-height:1.1}
+.small{width:auto;padding:7px 9px;font-size:12px;min-height:auto;margin:0}
+.hidden{display:none!important}
+.fort{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.fort button{background:#fff;color:#7a0000;border:2px solid #7a0000;margin:0;font-size:13px;padding:12px 4px}
+.wrap{overflow-x:auto;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{border:1px solid #d6b25e;padding:8px 5px;font-size:12px;text-align:left}
 th{background:#7a0000;color:#ffdd00}
-.pass{color:green;font-weight:bold}.fail{color:#c00;font-weight:bold}
-.top-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:#fff3cd;padding:10px;border-radius:8px;border:1px solid #ffdd00;font-size:14px}
-.footer{text-align:center;font-size:13px;color:#7a0000;margin:16px 0;font-weight:bold}
-.sub-row{display:grid;grid-template-columns:1fr 110px;gap:6px;align-items:center}
-#error{color:#c00;text-align:center;margin-top:8px;font-weight:bold}
-.badge{display:inline-block;background:#ffdd00;color:#7a0000;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:bold;border:1px solid #7a0000}
-.level-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.level-btns button{border:2px solid #7a0000;background:#fff;color:#7a0000}
-.level-btns button.active{background:#7a0000;color:#ffdd00}
-.fort-btns{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:8px 0}
-.fort-btns button{border:2px solid #7a0000;background:#fff;color:#7a0000;padding:10px;font-size:13px}
-.fort-btns button.active{background:#ffdd00;color:#7a0000}
-.slip-head{text-align:center;color:#7a0000}.slip-head img{width:85px;height:auto;margin-bottom:4px}.slip-head .motto{margin:5px 0 10px}
-.head-wrap{overflow-x:auto}
-.head-table{font-size:11px;border-collapse:collapse}
-.head-table th{font-size:10px;padding:4px 3px;text-align:center;white-space:nowrap;background:#7a0000;color:#ffdd00}
-.head-table td{padding:4px 3px;text-align:center;font-weight:bold;white-space:nowrap}
-.head-table td.name{text-align:left;white-space:nowrap;font-size:12px;padding:4px 6px;min-width:140px}
-.head-table td.mark-A{background:#d4edda}.head-table td.mark-B{background:#d1ecf1}.head-table td.mark-C{background:#fff3cd}.head-table td.mark-D{background:#ffe0b2}.head-table td.mark-E{background:#f8d7da}.head-table td.mark-U{background:#e2e3e5;color:#c00}.head-table td.empty{background:#f8f9fa;color:#ccc;font-weight:normal}
-@page{size:A4 landscape;margin:6mm}
-@media print{body{background:#fff}.no-print{display:none!important}.box{box-shadow:none;margin:0;max-width:100%;border:none;padding:6px}.header{padding:8px}.header img{width:65px}.head-table{font-size:10px}.head-table th,.head-table td{padding:3px 2px}.head-table td.name{font-size:11px}.slip-head img{width:65px}}
-</style>
-</head>
-<body>
+.head-table{font-size:11px;min-width:640px}
+.head-table th,.head-table td{text-align:center;white-space:nowrap;padding:5px 4px}
+.head-table td.name{text-align:left;font-weight:bold;min-width:120px;position:sticky;left:0;background:#fff}
+.mark-A{background:#d4edda}.mark-B{background:#d1ecf1}.mark-C{background:#fff3cd}.mark-D{background:#ffe0b2}.mark-E{background:#f8d7da}.mark-U{background:#eee;color:#c00}
+.info{background:#fff3cd;border:1px solid #ffdd00;border-radius:10px;padding:11px;font-size:14px;line-height:1.65}
+.slip-head{text-align:center;color:#7a0000}.slip-head img{width:60px;height:60px;object-fit:contain}
+.summary{background:#7a0000;color:#ffdd00;padding:12px;border-radius:10px;font-weight:bold;text-align:center;margin-top:12px;font-size:17px}
+.sub-row{display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:center;border-bottom:1px solid #eee;padding:5px 0}
+.sub-row b{font-size:12px}.sub-row input{margin:0;padding:10px;text-align:center}
+#error,#headError{color:#c00;text-align:center;font-weight:bold;margin-top:8px}
+.footer{text-align:center;font-size:12px;color:#7a0000;padding:14px 10px 22px;font-weight:bold}
+@media(min-width:480px){main{padding:16px}.box{padding:20px}.header img{width:84px;height:84px}.header h1{font-size:22px}th,td{font-size:14px;padding:9px 7px}.btn-row button{font-size:13px}.fort{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){main{max-width:1000px}}
+@media print{body{background:#fff}.no-print,.header,.footer{display:none!important}main{padding:0;max-width:100%}.box{box-shadow:none;border:0;margin:0}@page{size:A4 portrait;margin:8mm}}
+</style></head><body>
 
-<div class="header">
-  <img src="logo.jpeg" alt="School Badge">
-  <h1>TEMERAIRE GOVMNT HIGH<br><span>FORTNIGHT TEST RESULTS 2027</span></h1>
-  <div class="motto">★ COMMITTED TO EXCELLENCE ★</div>
+<div class="header" id="mainHeader"><img src="logo.jpeg"><h1>TEMERAIRE GOVERNMENT HIGH<br><span>FORTNIGHT TEST RESULTS 2027</span></h1><div class="motto">★ COMMITTED TO EXCELLENCE ★</div></div>
+<main>
+
+<div class="box" id="loginBox">
+<h3>Parent / Learner Login</h3>
+<label>Student ID</label><input id="loginId" placeholder="e.g. TEM001">
+<label>Password</label><input id="loginPass" type="password" placeholder="Enter password">
+<label style="font-weight:normal"><input type="checkbox" onclick="togglePass()" style="width:auto"> Show Password</label>
+<button onclick="login()">Login</button><p id="error"></p>
+<p style="text-align:center;font-size:13px;margin-top:14px"><a href="#" onclick="showAdmin();return false">Admin</a> | <a href="#" onclick="showHeadLogin();return false">Headmaster</a></p>
 </div>
 
-<!-- PARENT LOGIN -->
-<div class="box no-print" id="loginBox" style="max-width:850px">
-  <h3>Parent / Learner Login</h3>
-  <label>Select Level</label>
-  <div class="level-btns">
-    <button type="button" id="btnO" onclick="selectLevel('O Level')">O LEVEL</button>
-    <button type="button" id="btnA" onclick="selectLevel('A Level')">A LEVEL</button>
-  </div>
-  <label>Select Fortnight</label>
-  <div class="fort-btns">
-    <button type="button" id="fortBtn1" onclick="selectFort('1')">FORTNIGHT 1</button>
-    <button type="button" id="fortBtn2" onclick="selectFort('2')">FORTNIGHT 2</button>
-    <button type="button" id="fortBtn3" onclick="selectFort('3')">FORTNIGHT 3</button>
-    <button type="button" id="fortBtn4" onclick="selectFort('4')">FORTNIGHT 4</button>
-  </div>
-  <label>Student ID</label><input id="loginId" placeholder="e.g TEM001">
-  <label>Password</label><input id="loginPass" type="password" placeholder="Enter password">
-  <label style="font-weight:normal;font-size:13px"><input type="checkbox" onclick="togglePass()" style="width:auto"> Show Password</label>
-  <button onclick="login()">View Results</button>
-  <p id="error"></p>
-  <p style="font-size:13px;text-align:center;margin-top:12px">Teacher? <a href="#" onclick="showAdmin();return false;" style="color:#7a0000;font-weight:bold">Teacher</a> &nbsp;|&nbsp; Headmaster? <a href="#" onclick="showHead();return false;" style="color:#7a0000;font-weight:bold">Headmaster</a></p>
+<div class="box hidden" id="fortBox">
+<h3 id="welcome"></h3><p>Select Fortnight:</p>
+<div class="fort"><button onclick="viewFort('1')">FORTNIGHT 1</button><button onclick="viewFort('2')">FORTNIGHT 2</button><button onclick="viewFort('3')">FORTNIGHT 3</button><button onclick="viewFort('4')">FORTNIGHT 4</button></div>
+<p id="fortError" style="color:#c00;font-weight:bold;text-align:center"></p>
+<div class="btn-row" style="grid-template-columns:1fr"><button class="grey" onclick="logout()">Logout</button></div>
 </div>
 
-<!-- LEARNER RESULT -->
-<div class="box hidden" id="resultBox" style="max-width:850px">
-  <div class="slip-head">
-    <img src="logo.jpeg" alt="School Badge">
-    <h3 style="margin:0">TEMERAIRE GOVMNT HIGH</h3>
-    <p style="font-size:13px;color:#555" id="slipFortnight">OFFICIAL RESULT SLIP - FORTNIGHT 1 TEST 2027</p>
-    <div class="motto">COMMITTED TO EXCELLENCE</div>
-  </div>
-  <div class="top-info" id="studentInfo"></div>
-  <table><thead><tr><th>#</th><th>Subject</th><th>Marks / 100</th><th>Grade</th><th>Remark</th></tr></thead><tbody id="resultTable"></tbody></table>
-  <p id="summary" style="margin-top:15px;font-weight:bold;font-size:16px"></p>
-  <button class="green no-print" onclick="window.print()">Download / Print My Result (PDF)</button>
-  <button class="grey no-print" onclick="logout()">Logout</button>
+<div class="box hidden" id="resultBox">
+<div id="slip">
+<div class="slip-head"><img src="logo.jpeg"><h3 style="margin:4px 0">TEMERAIRE GOVERNMENT HIGH</h3><p id="slipTitle" style="font-size:13px;color:#555"></p><div class="motto">COMMITTED TO EXCELLENCE</div></div>
+<div class="info" id="studentInfo" style="margin-top:12px"></div>
+<div class="wrap"><table><thead id="resultHead"></thead><tbody id="resultTable"></tbody></table></div>
+<div class="summary" id="summary"></div>
+<div class="slip-footer">Powered by aVushtep Technologies © 2026</div>
+</div>
+<div class="btn-row no-print">
+<button class="green" onclick="downloadPDF()">Download</button>
+<button class="blue" onclick="window.print()">Print</button>
+<button class="grey" onclick="backToFort()">Back</button>
+<button class="red" onclick="logout()">Logout</button>
+</div>
+<label class="no-print">Parent Comment</label>
+<textarea class="no-print" id="comment" placeholder="Write comment to school..."></textarea>
+<button class="green no-print" onclick="sendComment()">Send</button>
 </div>
 
-<!-- HEADMASTER -->
+<div class="box hidden no-print" id="headLoginBox"><h3>Headmaster Login</h3><label>Password</label><input id="headPass" type="password"><button onclick="headLogin()">Login</button><p id="headError"></p><div class="btn-row" style="grid-template-columns:1fr"><button class="grey" onclick="goHome()">Back</button></div></div>
+
 <div class="box hidden" id="headBox">
-  <div class="slip-head">
-    <img src="logo.jpeg" alt="School Badge">
-    <h3 style="margin:0">TEMERAIRE GOVMNT HIGH - HEADMASTER VIEW</h3>
-    <p style="font-size:13px;color:#555" id="headFortnightTitle">ALL LEARNERS RESULTS - FORTNIGHT 1 TEST 2027</p>
-    <div class="motto">COMMITTED TO EXCELLENCE</div>
-  </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
-    <select id="headFort" onchange="renderHead()"><option value="1">FORTNIGHT 1</option><option value="2">FORTNIGHT 2</option><option value="3">FORTNIGHT 3</option><option value="4">FORTNIGHT 4</option></select>
-    <select id="headFilter" onchange="renderHead()" style="flex:1"><option value="ALL">ALL LEVELS</option><option>O Level</option><option>A Level</option></select>
-    <input id="headSearch" placeholder="Search name..." onkeyup="renderHead()" style="flex:1">
-  </div>
-  <div class="head-wrap" id="headList"></div>
-  <button class="green no-print" onclick="window.print()">Download / Print ALL Results (PDF)</button>
-  <button class="grey no-print" onclick="hideHead()">Logout</button>
+<div class="slip-head"><img src="logo.jpeg"><h3>TEMERAIRE GOVERNMENT HIGH</h3><p id="headTitle" style="font-size:13px;color:#555"></p><div class="motto">COMMITTED TO EXCELLENCE</div></div>
+<div class="no-print" style="margin-top:12px">
+<select id="headFort" onchange="renderHead()"><option value="1">FORTNIGHT 1</option><option value="2">FORTNIGHT 2</option><option value="3">FORTNIGHT 3</option><option value="4">FORTNIGHT 4</option></select>
+<select id="headFilter" onchange="renderHead()"><option value="ALL">ALL LEVELS</option><option>O Level</option><option>A Level</option></select>
+<input id="headSearch" placeholder="Search name..." onkeyup="renderHead()">
+</div>
+<div class="wrap" id="headList"></div>
+<div class="btn-row no-print">
+<button class="green" onclick="downloadHeadPDF()">Download</button>
+<button class="blue" onclick="window.print()">Print</button>
+<button class="green" onclick="downloadAllSlips()">All Slips</button>
+<button class="red" onclick="goHome()">Logout</button>
+</div>
+<p class="no-print" style="font-size:12px;text-align:center;margin-top:8px;color:#555">All Slips = print all learners at once, one slip per page</p>
 </div>
 
-<!-- HEADMASTER LOGIN -->
-<div class="box hidden no-print" id="headLoginBox" style="max-width:850px">
-  <h3>Headmaster Login</h3>
-  <label>Password</label><input id="headPass" type="password" placeholder="Enter password">
-  <button onclick="headLogin()">View All Learners</button>
-  <p id="headError" style="color:#c00;text-align:center;margin-top:10px;font-weight:bold"></p>
-  <button class="grey" onclick="hideHeadLogin()">Back</button>
+<div class="box hidden no-print" id="adminBox">
+<h3>Admin</h3>
+<label>Student ID</label><input id="sId" placeholder="TEM003">
+<label>Full Name</label><input id="sName" placeholder="VUSHE TENDAI">
+<label>Level</label><select id="sLevel"><option>O Level</option><option>A Level</option></select>
+<label>Password</label><input id="sPass">
+<label>Fortnight</label><select id="sFort"><option value="1">FORTNIGHT 1</option><option value="2">FORTNIGHT 2</option><option value="3">FORTNIGHT 3</option><option value="4">FORTNIGHT 4</option></select>
+<label>Subjects A-Z - just fill marks</label><div id="subjectInputs"></div>
+<div class="btn-row" style="grid-template-columns:1fr 1fr"><button class="green" onclick="addStudent()">Save</button><button class="grey" onclick="goHome()">Back</button></div>
+<p id="adminMsg" style="color:green;font-weight:bold;margin-top:10px"></p>
+<h3 style="margin-top:22px">Saved Students</h3>
+<input id="adminSearch" placeholder="Search..." onkeyup="renderAdminList()"><div class="wrap" id="adminList"></div>
+<button class="red" onclick="clearAll()">Remove ALL</button>
 </div>
-
-<!-- TEACHER -->
-<div class="box hidden no-print" id="adminBox" style="max-width:850px">
-  <h3>Teacher</h3>
-  <label>Student ID</label><input id="sId" placeholder="e.g TEM003">
-  <label>Full Name</label><input id="sName" placeholder="e.g VUSHE TENDAI">
-  <label>Level</label><select id="sLevel" onchange="buildSubjectInputs()"><option>O Level</option><option>A Level</option></select>
-  <label>Password</label><input id="sPass" placeholder="Enter password">
-  <label>Select Fortnight - Which test are you entering?</label>
-  <select id="sFort"><option value="1">FORTNIGHT 1</option><option value="2">FORTNIGHT 2</option><option value="3">FORTNIGHT 3</option><option value="4">FORTNIGHT 4</option></select>
-  <label id="subLabel">Subjects - Select ONLY subjects learner wrote. Leave blank if absent.</label>
-  <div id="subjectInputs"></div>
-  <button onclick="addStudent()">Save Student</button>
-  <button class="grey" onclick="hideAdmin()">Back</button>
-  <p id="adminMsg" style="margin-top:10px;color:green;font-weight:bold"></p>
-  <h3 style="margin-top:25px">Saved Students</h3>
-  <p style="font-size:12px;color:#555">Tip: To enter Fortnight 2 for same learner, use SAME ID + SAME Name + SAME Password, select FORTNIGHT 2, enter new marks, Save. It will NOT delete Fortnight 1.</p>
-  <input id="adminSearch" placeholder="Search name or ID..." onkeyup="renderAdminList()">
-  <div id="adminList"></div>
-  <button class="red" onclick="clearAll()">Remove ALL Students</button>
-</div>
-
-<div class="footer">Powered by aVushtep Technologies - 0775213762</div>
+</main>
+<div class="footer">Powered by aVushtep Technologies © 2026</div>
 
 <script>
-const SUBJECTS=["HERITAGE","ART","PESMD","SHONA","COMPUTER SCIENCE","COMBINED SCIENCE","ACCOUNTS","PHYSICS","MATHEMATICS","CHEMISTRY","GEOGRAPHY","HISTORY","BIOLOGY","WOODWORK","ENGLISH","LITERATURE IN ENGLISH"];
-const SHORT={MATHEMATICS:"MATHS",ENGLISH:"ENG",SHONA:"SHONA",COMBINED:"COM SCI","COMBINED SCIENCE":"COM SCI","COMPUTER SCIENCE":"COMP SCI","LITERATURE IN ENGLISH":"LIT ENG",HERITAGE:"HERIT",HISTORY:"HIST",GEOGRAPHY:"GEO",ACCOUNTS:"ACC",PHYSICS:"PHYS",CHEMISTRY:"CHEM",BIOLOGY:"BIO",WOODWORK:"WOOD",ART:"ART",PESMD:"PESMD"};
-function shortName(n){return SHORT[n]||n;}
-
-// ★ NEW FORMAT: results = { "1":[...], "2":[...], "3":[...], "4":[...] } ★
-// Example: TEM001 has Fortnight 1 marks. Fortnight 2,3,4 are empty for now.
+const SUBJECTS=["ACCOUNTS","ART","BIOLOGY","CHEMISTRY","COMBINED SCIENCE","COMMERCE","COMPUTER SCIENCE","ENGLISH","GEOGRAPHY","HERITAGE","HISTORY","LITERATURE IN ENGLISH","MATHEMATICS","PESMD","PHYSICS","SHONA","WOODWORK"].sort();
+const SHORT={"MATHEMATICS":"MATHS","ENGLISH":"ENG","COMBINED SCIENCE":"COM SCI","COMPUTER SCIENCE":"COMP SCI","LITERATURE IN ENGLISH":"LIT ENG","GEOGRAPHY":"GEO","ACCOUNTS":"ACC","PHYSICS":"PHYS","CHEMISTRY":"CHEM","BIOLOGY":"BIO","HISTORY":"HIST","HERITAGE":"HERIT","COMMERCE":"COMM"};
 let STUDENTS=[
- {id:"TEM001",name:"VUSHE TENDAI",level:"O Level",password:"8412",results:{
-   "1":[{name:"MATHEMATICS",mark:78},{name:"ENGLISH",mark:65},{name:"SHONA",mark:72},{name:"COMBINED SCIENCE",mark:68},{name:"HISTORY",mark:70},{name:"GEOGRAPHY",mark:60},{name:"ACCOUNTS",mark:75},{name:"COMPUTER SCIENCE",mark:88},{name:"HERITAGE",mark:64}],
-   "2":[], "3":[], "4":[]
- }},
- {id:"TEM002",name:"MOYO CHIPO",level:"A Level",password:"7391",results:{
-   "1":[{name:"MATHEMATICS",mark:82},{name:"PHYSICS",mark:74},{name:"CHEMISTRY",mark:69}],
-   "2":[], "3":[], "4":[]
- }}
+{id:"TEM001",name:"VUSHE TENDAI",level:"O Level",password:"8412",results:{"1":[{name:"MATHEMATICS",mark:78},{name:"ENGLISH",mark:65},{name:"SHONA",mark:72},{name:"COMBINED SCIENCE",mark:68},{name:"HISTORY",mark:70},{name:"GEOGRAPHY",mark:60},{name:"ACCOUNTS",mark:75},{name:"COMPUTER SCIENCE",mark:88},{name:"HERITAGE",mark:64}],"2":[],"3":[],"4":[]}},
+{id:"TEM002",name:"MOYO CHIPO",level:"A Level",password:"7391",results:{"1":[{name:"MATHEMATICS",mark:82},{name:"PHYSICS",mark:74},{name:"CHEMISTRY",mark:69}],"2":[],"3":[],"4":[]}}
 ];
 let saved=JSON.parse(localStorage.getItem('temeraire_students_v2')||'[]');
-// Merge saved (v2) - if saved student uses old format, convert
-saved.forEach(s=>{ if(s.subjects && !s.results){ s.results={"1":s.subjects,"2":[],"3":[],"4":[]}; delete s.subjects; } });
-if(saved.length){
-  saved.forEach(ns=>{
-    let ex=STUDENTS.find(x=>x.id===ns.id);
-    if(ex){ ["1","2","3","4"].forEach(f=>{ if(ns.results && ns.results[f] && ns.results[f].length) ex.results[f]=ns.results[f]; }); }
-    else STUDENTS.push(ns);
-  });
+saved.forEach(s=>{if(s.subjects&&!s.results){s.results={"1":s.subjects,"2":[],"3":[],"4":[]};delete s.subjects}});
+saved.forEach(ns=>{let ex=STUDENTS.find(x=>x.id===ns.id);if(ex){["1","2","3","4"].forEach(f=>{if(ns.results?.[f]?.length)ex.results[f]=ns.results[f]})}else STUDENTS.push(ns)});
+let current=null,currentFort="1";const $=id=>document.getElementById(id);
+function grade(m){return m>=70?'A':m>=60?'B':m>=50?'C':m>=41?'D':m>=31?'E':'U'}
+function points(g){return {A:5,B:4,C:3,D:2,E:1,U:0}[g]}
+function stats(s,fort){let subs=[...(s.results?.[fort]||[])].sort((a,b)=>a.name.localeCompare(b.name));let c={A:0,B:0,C:0,D:0,E:0,U:0},total=0,pts=0,passed=0;subs.forEach(x=>{let g=grade(x.mark);c[g]++;total+=+x.mark;pts+=points(g);if(x.mark>=50)passed++});return{subs,c,total,pts,passed}}
+function ranked(level,fort){let list=STUDENTS.filter(s=>s.level===level&&s.results?.[fort]?.length).map(s=>({s,...stats(s,fort)}));list.sort((a,b)=>{if(level==="A Level"&&b.pts!==a.pts)return b.pts-a.pts;for(let g of['A','B','C','D','E'])if(b.c[g]!==a.c[g])return b.c[g]-a.c[g];return b.total-a.total});list.forEach((x,i)=>x.position=i+1);return list}
+function togglePass(){$('loginPass').type=$('loginPass').type==='password'?'text':'password'}
+function show(id){['loginBox','fortBox','resultBox','headLoginBox','headBox','adminBox'].forEach(x=>$(x).classList.toggle('hidden',x!==id));$('mainHeader').classList.toggle('hidden',id==='resultBox'||id==='headBox');window.scrollTo(0,0)}
+function goHome(){current=null;show('loginBox')}
+function login(){let s=STUDENTS.find(x=>x.id.toUpperCase()===$('loginId').value.trim().toUpperCase());if(!s)return $('error').innerText='ID not found.';if(s.password!==$('loginPass').value.trim())return $('error').innerText='Wrong Password.';current=s;$('error').innerText='';$('welcome').innerText='Welcome, '+s.name;show('fortBox')}
+function viewFort(f){
+ currentFort=f;if(!current.results?.[f]?.length)return $('fortError').innerText='No results yet for FORTNIGHT '+f;
+ $('fortError').innerText='';
+ let now=new Date();
+ localStorage.setItem('viewed_'+current.id+'_'+f,now.toLocaleDateString('en-GB')+' at '+now.toLocaleTimeString('en-GB'));
+ let st=stats(current,f),me=ranked(current.level,f).find(x=>x.s.id===current.id),isA=current.level==='A Level';
+ $('slipTitle').innerText='FORTNIGHT '+f+' TEST 2027';
+ $('studentInfo').innerHTML=`<b>Name:</b> ${current.name}<br><b>ID:</b> ${current.id}<br><b>${current.level.toUpperCase()}</b><br><b>Position:</b> ${me.position}`;
+ $('resultHead').innerHTML=`<tr><th>#</th><th>Subject</th><th>Mark</th><th>Grade</th>${isA?'<th>Points</th>':''}</tr>`;
+ $('resultTable').innerHTML=st.subs.map((x,i)=>{let g=grade(x.mark);return `<tr><td>${i+1}</td><td>${x.name}</td><td>${x.mark}</td><td>${g}</td>${isA?`<td>${points(g)}</td>`:''}</tr>`}).join('');
+ $('summary').innerText=isA?st.pts+' POINTS':st.passed+' SUBJECTS PASSED';
+ show('resultBox');
 }
-
-let selectedLevel="O Level";
-let selectedFort="1";
-function selectLevel(l){selectedLevel=l;document.getElementById('btnO').classList.toggle('active',l==='O Level');document.getElementById('btnA').classList.toggle('active',l==='A Level');}
-function selectFort(f){selectedFort=f;["1","2","3","4"].forEach(n=>{document.getElementById('fortBtn'+n).classList.toggle('active',n===f);});}
-selectLevel('O Level'); selectFort('1');
-function togglePass(){let p=document.getElementById('loginPass');p.type=p.type==="password"?"text":"password";}
-function getGrade(m){m=Number(m);if(m>=70)return 'A';if(m>=60)return 'B';if(m>=50)return 'C';if(m>=41)return 'D';if(m>=31)return 'E';return 'U';}
-
-function login(){
-  let id=document.getElementById('loginId').value.trim().toUpperCase();
-  let pass=document.getElementById('loginPass').value.trim();
-  let s=STUDENTS.find(x=>x.id.toUpperCase()===id);
-  if(!s){document.getElementById('error').innerText="ID not found.";return;}
-  if(s.password!==pass){document.getElementById('error').innerText="Wrong Password.";return;}
-  if(s.level!==selectedLevel){document.getElementById('error').innerText="This child is "+s.level+". Please click "+s.level+" and try again.";return;}
-  let subs=(s.results && s.results[selectedFort]) || [];
-  if(!subs.length){document.getElementById('error').innerText="No results yet for FORTNIGHT "+selectedFort+" for "+s.name+". Teacher has not entered them yet.";return;}
-  document.getElementById('error').innerText="";
-  document.getElementById('loginBox').classList.add('hidden');
-  document.getElementById('resultBox').classList.remove('hidden');
-  document.getElementById('slipFortnight').innerText="OFFICIAL RESULT SLIP - FORTNIGHT "+selectedFort+" TEST 2027";
-  document.getElementById('studentInfo').innerHTML=`<div><b>Name:</b> ${s.name}<br><b>ID:</b> ${s.id}</div><div><b>Level:</b> ${s.level}<br><b>Fortnight:</b> ${selectedFort}<br><b>Test:</b> Fortnight ${selectedFort} 2027<br><span class="badge">${s.level}</span></div>`;
-  let html="",passed=0,failed=0;
-  subs.forEach((sub,i)=>{let g=getGrade(sub.mark);if(sub.mark>=50)passed++;else failed++;let r=sub.mark>=50?'<span class="pass">PASS</span>':'<span class="fail">FAIL</span>';html+=`<tr><td>${i+1}</td><td>${sub.name}</td><td>${sub.mark}</td><td>${g}</td><td>${r}</td></tr>`;});
-  document.getElementById('resultTable').innerHTML=html;
-  document.getElementById('summary').innerHTML=`${passed} PASSED, ${failed} FAILED &nbsp; | &nbsp; ${passed>=Math.ceil(subs.length/2)?'<span class="pass">OVERALL PASS</span>':'<span class="fail">OVERALL FAIL</span>'}`;
+function backToFort(){show('fortBox')}
+function logout(){$('loginId').value='';$('loginPass').value='';goHome()}
+function loadLogo(cb){let img=new Image();img.onload=()=>cb(img);img.onerror=()=>cb(null);img.src='logo.jpeg'}
+function drawBorder(doc,W,H){
+ doc.setDrawColor(122,0,0);doc.setLineWidth(0.8);doc.rect(8,8,W-16,H-16);
+ doc.setDrawColor(255,221,0);doc.setLineWidth(0.4);doc.rect(10.5,10.5,W-21,H-21);
 }
-function logout(){document.getElementById('resultBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');document.getElementById('loginId').value="";document.getElementById('loginPass').value="";}
-
-function showHead(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('headLoginBox').classList.remove('hidden');}
-function hideHeadLogin(){document.getElementById('headLoginBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
-function hideHead(){document.getElementById('headBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
-function headLogin(){
-  if(document.getElementById('headPass').value!=="HEAD2027"){document.getElementById('headError').innerText="Wrong Password";return;}
-  document.getElementById('headError').innerText="";document.getElementById('headPass').value="";
-  document.getElementById('headLoginBox').classList.add('hidden');document.getElementById('headBox').classList.remove('hidden');renderHead();
+function pdfHead(doc,img,title,W){
+ let y=16;
+ if(img){try{doc.addImage(img,'JPEG',W/2-14,y,28,28)}catch(e){} y+=32}
+ doc.setTextColor(122,0,0);doc.setFont('helvetica','bold');doc.setFontSize(17);
+ doc.text('TEMERAIRE GOVERNMENT HIGH',W/2,y,{align:'center'});y+=7;
+ doc.setTextColor(85,85,85);doc.setFontSize(11);doc.setFont('helvetica','normal');
+ doc.text(title,W/2,y,{align:'center'});y+=6;
+ doc.setFillColor(255,221,0);doc.roundedRect(W/2-38,y-5,76,8,4,4,'F');
+ doc.setTextColor(122,0,0);doc.setFontSize(9);doc.setFont('helvetica','bold');
+ doc.text('COMMITTED TO EXCELLENCE',W/2,y,{align:'center'});
+ return y+10;
 }
+function drawSlip(doc,img,student,fort){
+ const W=210,H=297;drawBorder(doc,W,H);
+ let y=pdfHead(doc,img,'FORTNIGHT '+fort+' TEST 2027',W);
+ let st=stats(student,fort),me=ranked(student.level,fort).find(x=>x.s.id===student.id),isA=student.level==='A Level';
+ doc.setFillColor(255,243,205);doc.setDrawColor(255,221,0);doc.roundedRect(16,y,178,28,3,3,'FD');
+ doc.setTextColor(0,0,0);doc.setFontSize(12);doc.setFont('helvetica','normal');
+ doc.text('Name: '+student.name,20,y+8);doc.text('ID: '+student.id,20,y+15);
+ doc.text(student.level.toUpperCase(),20,y+22);doc.text('Position: '+me.position,150,y+22);
+ y+=36;
+ let cols=isA?[12,90,28,24,24]:[12,108,29,29];
+ let heads=isA?['#','Subject','Mark','Grade','Points']:['#','Subject','Mark','Grade'];
+ function row(vals,head){let x=16;doc.setFontSize(11);doc.setFont('helvetica',head?'bold':'normal');vals.forEach((v,i)=>{if(head){doc.setFillColor(122,0,0);doc.setTextColor(255,221,0)}else{doc.setFillColor(255,255,255);doc.setTextColor(0,0,0)}doc.setDrawColor(214,178,94);doc.rect(x,y,cols[i],9,'FD');doc.text(String(v),x+3,y+6);x+=cols[i]});y+=9}
+ row(heads,true);
+ st.subs.forEach((s,i)=>{let g=grade(s.mark);row(isA?[i+1,s.name,s.mark,g,points(g)]:[i+1,s.name,s.mark,g],false)});
+ y+=5;doc.setFillColor(122,0,0);doc.roundedRect(16,y,178,13,3,3,'F');
+ doc.setTextColor(255,221,0);doc.setFontSize(15);doc.setFont('helvetica','bold');
+ doc.text(isA?st.pts+' POINTS':st.passed+' SUBJECTS PASSED',W/2,y+9,{align:'center'});
+ doc.setDrawColor(255,221,0);doc.line(30,H-24,W-30,H-24);
+ doc.setTextColor(122,0,0);doc.setFontSize(10);
+ doc.text('Powered by aVushtep Technologies © 2026',W/2,H-17,{align:'center'});
+}
+function downloadPDF(){loadLogo(img=>{const {jsPDF}=window.jspdf,doc=new jsPDF('p','mm','a4');drawSlip(doc,img,current,currentFort);doc.save(current.name+'-Fortnight'+currentFort+'.pdf')})}
+function downloadAllSlips(){
+ let fort=$('headFort').value,lvl=$('headFilter').value;
+ let learners=[];
+ (lvl==='ALL'?['O Level','A Level']:[lvl]).forEach(level=>ranked(level,fort).forEach(x=>learners.push(x.s)));
+ if(!learners.length)return alert('No slips for Fortnight '+fort);
+ loadLogo(img=>{
+  const {jsPDF}=window.jspdf,doc=new jsPDF('p','mm','a4');
+  learners.forEach((s,i)=>{if(i>0)doc.addPage('p','a4');drawSlip(doc,img,s,fort)});
+  doc.save('All-Slips-Fortnight'+fort+'.pdf');
+ });
+}
+function sendComment(){if(!$('comment').value.trim())return alert('Write comment first');window.open('https://wa.me/263775213762?text='+encodeURIComponent(`Hello Temeraire High School\nLearner: ${current.name} (${current.id})\nFortnight: ${currentFort}\nComment: ${$('comment').value}`),'_blank')}
+function showHeadLogin(){show('headLoginBox')}
+function headLogin(){if($('headPass').value!=='HEAD2027')return $('headError').innerText='Wrong Password';$('headPass').value='';show('headBox');renderHead()}
 function renderHead(){
-  let fort=document.getElementById('headFort').value;
-  let lvl=document.getElementById('headFilter').value;
-  let q=(document.getElementById('headSearch').value||"").toLowerCase();
-  document.getElementById('headFortnightTitle').innerText="ALL LEARNERS RESULTS - FORTNIGHT "+fort+" TEST 2027";
-  let list=STUDENTS.filter(s=>(lvl==="ALL"||s.level===lvl)&&(s.name+" "+s.id).toLowerCase().includes(q)).filter(s=>s.results && s.results[fort] && s.results[fort].length);
-  let cols=[];
-  SUBJECTS.forEach(sub=>{ if(list.some(s=>s.results[fort].some(x=>x.name===sub))) cols.push(sub); });
-  if(!list.length){ document.getElementById('headList').innerHTML='<p style="margin-top:12px;font-weight:bold">No results yet for FORTNIGHT '+fort+'.</p>'; return; }
-  let h='<table class="head-table"><tr><th>LEARNER NAME</th>';
-  cols.forEach(c=>{ h+=`<th>${shortName(c)}</th>`; });
-  h+='</tr>';
-  list.forEach((s)=>{
-    h+=`<tr><td class="name">${s.name}</td>`;
-    cols.forEach(c=>{
-      let found=s.results[fort].find(x=>x.name===c);
-      if(!found) h+=`<td class="empty">-</td>`;
-      else { let g=getGrade(found.mark); h+=`<td class="mark-${g}">${found.mark}</td>`; }
-    });
-    h+='</tr>';
+ let fort=$('headFort').value,lvl=$('headFilter').value,q=$('headSearch').value.toLowerCase();
+ $('headTitle').innerText='FORTNIGHT '+fort+' TEST 2027';let html='';
+ (lvl==='ALL'?['O Level','A Level']:[lvl]).forEach(level=>{
+  let list=ranked(level,fort).filter(x=>(x.s.name+x.s.id).toLowerCase().includes(q));if(!list.length)return;
+  let cols=SUBJECTS.filter(sub=>list.some(x=>x.subs.some(y=>y.name===sub))),isA=level==='A Level';
+  html+=`<h3 style="margin-top:16px">${level.toUpperCase()}</h3><table class="head-table"><tr><th>POS</th><th>NAME</th>${cols.map(c=>`<th>${SHORT[c]||c}</th>`).join('')}<th>${isA?'POINTS':'PASSED'}</th><th>VIEWED</th></tr>`;
+  list.forEach(x=>{
+   html+=`<tr><td>${x.position}</td><td class="name">${x.s.name}</td>`;
+   cols.forEach(c=>{let f=x.subs.find(y=>y.name===c);html+=f?`<td class="mark-${grade(f.mark)}">${f.mark}</td>`:'<td>-</td>'});
+   html+=`<td>${isA?x.pts:x.passed}</td><td>${localStorage.getItem('viewed_'+x.s.id+'_'+fort)||'Not viewed'}</td></tr>`;
+  });html+='</table>';
+ });
+ $('headList').innerHTML=html||'<p><b>No results yet.</b></p>';
+}
+function downloadHeadPDF(){
+ loadLogo(img=>{
+  const {jsPDF}=window.jspdf,doc=new jsPDF('l','mm','a4'),W=297,H=210,fort=$('headFort').value;
+  drawBorder(doc,W,H);
+  let y=pdfHead(doc,img,'FORTNIGHT '+fort+' TEST 2027',W);
+  ['O Level','A Level'].forEach(level=>{
+   let list=ranked(level,fort);if(!list.length)return;
+   let cols=SUBJECTS.filter(sub=>list.some(x=>x.subs.some(y=>y.name===sub))),isA=level==='A Level';
+   if(y>150){doc.addPage('l');drawBorder(doc,W,H);y=18}
+   doc.setTextColor(122,0,0);doc.setFontSize(13);doc.setFont('helvetica','bold');doc.text(level.toUpperCase(),14,y);y+=5;
+   let widths=[12,52,...cols.map(()=>15),20,42],heads=['POS','NAME',...cols.map(c=>SHORT[c]||c),isA?'POINTS':'PASSED','VIEWED'];
+   let scale=269/widths.reduce((a,b)=>a+b,0);widths=widths.map(w=>w*scale);
+   function row(vals,head){let x=14;doc.setFontSize(7);doc.setFont('helvetica',head?'bold':'normal');vals.forEach((v,i)=>{if(head){doc.setFillColor(122,0,0);doc.setTextColor(255,221,0)}else{doc.setFillColor(255,255,255);doc.setTextColor(0,0,0)}doc.setDrawColor(214,178,94);doc.rect(x,y,widths[i],7,'FD');doc.text(String(v).substring(0,28),x+1,y+4.5);x+=widths[i]});y+=7;if(y>185){doc.addPage('l');drawBorder(doc,W,H);y=18}}
+   row(heads,true);
+   list.forEach(x=>row([x.position,x.s.name,...cols.map(c=>{let f=x.subs.find(z=>z.name===c);return f?f.mark:'-'}),isA?x.pts:x.passed,localStorage.getItem('viewed_'+x.s.id+'_'+fort)||'Not viewed'],false));
+   y+=8;
   });
-  h+='</table><p style="margin-top:8px;font-weight:bold;font-size:12px">Total Learners (Fortnight '+fort+'): '+list.length+'</p>';
-  document.getElementById('headList').innerHTML=h;
+  doc.setTextColor(122,0,0);doc.setFontSize(10);doc.setFont('helvetica','bold');
+  doc.text('Powered by aVushtep Technologies © 2026',W/2,H-14,{align:'center'});
+  doc.save('Headmaster-Fortnight'+fort+'.pdf');
+ });
 }
-
-function showAdmin(){document.getElementById('loginBox').classList.add('hidden');document.getElementById('adminBox').classList.remove('hidden');buildSubjectInputs();renderAdminList();}
-function hideAdmin(){document.getElementById('adminBox').classList.add('hidden');document.getElementById('loginBox').classList.remove('hidden');}
-function subjectOptions(sel){let o='<option value="">-- Leave blank if absent / not wrote --</option>';SUBJECTS.forEach(s=>{o+=`<option value="${s}" ${s===sel?'selected':''}>${s}</option>`});return o;}
-function buildSubjectInputs(){let lvl=document.getElementById('sLevel').value;let count=lvl==="A Level"?3:9;document.getElementById('subLabel').innerText=`Subjects - Select ONLY subjects learner wrote. Leave blank if absent. Max ${count} for ${lvl}.`;let h="";for(let i=0;i<count;i++){h+=`<div class="sub-row"><select id="subName${i}">${subjectOptions('')}</select><input id="subMark${i}" type="number" min="0" max="100" placeholder="/100"></div>`;}document.getElementById('subjectInputs').innerHTML=h;}
-
-function saveAll(){
-  // Save only the students that were added/updated in this browser, in v2 format
-  localStorage.setItem('temeraire_students_v2', JSON.stringify(saved));
-}
+function showAdmin(){show('adminBox');buildInputs();renderAdminList()}
+function buildInputs(){$('subjectInputs').innerHTML=SUBJECTS.map((s,i)=>`<div class="sub-row"><b>${s}</b><input id="mark${i}" type="number" min="0" max="100" placeholder="/100"></div>`).join('')}
+function saveAll(){localStorage.setItem('temeraire_students_v2',JSON.stringify(saved))}
 function addStudent(){
-  let lvl=document.getElementById('sLevel').value;let count=lvl==="A Level"?3:9;let subs=[];
-  for(let i=0;i<count;i++){
-    let n=document.getElementById('subName'+i).value;
-    let mVal=document.getElementById('subMark'+i).value;
-    if(!n) continue;
-    subs.push({name:n,mark:Number(mVal||0)});
-  }
-  if(subs.length===0){alert('Please select at least 1 subject the learner wrote.');return;}
-  let id=document.getElementById('sId').value.trim().toUpperCase();
-  let pw=document.getElementById('sPass').value.trim();
-  let fort=document.getElementById('sFort').value;
-  let name=document.getElementById('sName').value.trim().toUpperCase();
-  if(!id||!name||!pw){alert('Enter ID, Name and Password');return;}
-  if(pw.toUpperCase()===id){alert('Password cannot be same as ID.');return;}
-
-  let existing=STUDENTS.find(x=>x.id===id);
-  if(existing){
-    // Same learner, new fortnight - keep same password, update only that fortnight
-    if(existing.password!==pw){ alert('This ID already exists. Use the SAME password as before for '+id+' : '+existing.password); return; }
-    if(!existing.results) existing.results={"1":[],"2":[],"3":[],"4":[]};
-    existing.results[fort]=subs;
-    existing.name=name; existing.level=lvl;
-    // update saved copy too
-    let sSaved=saved.find(x=>x.id===id);
-    if(sSaved){ if(!sSaved.results) sSaved.results={"1":[],"2":[],"3":[],"4":[]}; sSaved.results[fort]=subs; }
-    else saved.push({id:id,name:name,level:lvl,password:pw,results:existing.results});
-  } else {
-    if(STUDENTS.some(x=>x.password===pw)){alert('Password already used. Use a different password.');return;}
-    let results={"1":[],"2":[],"3":[],"4":[]}; results[fort]=subs;
-    let st={id:id,name:name,level:lvl,password:pw,results:results};
-    STUDENTS.push(st); saved.push(st);
-  }
-  saveAll();
-  try{ renderHead(); }catch(e){}
-  try{ renderAdminList(); }catch(e){}
-  document.getElementById('adminMsg').innerText="Saved! FORTNIGHT "+fort+" saved for "+name+". Fortnight 1,2,3,4 are kept separate. ID: "+id+" | Password: "+pw;
-  document.getElementById('sId').value="";document.getElementById('sName').value="";document.getElementById('sPass').value="";buildSubjectInputs();
+ let subs=[];SUBJECTS.forEach((s,i)=>{let v=$('mark'+i).value;if(v!=='')subs.push({name:s,mark:+v})});
+ let id=$('sId').value.trim().toUpperCase(),name=$('sName').value.trim().toUpperCase(),pw=$('sPass').value.trim(),lvl=$('sLevel').value,fort=$('sFort').value;
+ if(!id||!name||!pw)return alert('Enter ID, Name and Password');if(!subs.length)return alert('Fill at least 1 mark');
+ let ex=STUDENTS.find(x=>x.id===id);
+ if(ex){if(ex.password!==pw)return alert('Use SAME password for '+id);ex.name=name;ex.level=lvl;ex.results[fort]=subs;let sv=saved.find(x=>x.id===id);if(sv){sv.name=name;sv.level=lvl;sv.results[fort]=subs}else saved.push(JSON.parse(JSON.stringify(ex)))}
+ else{let results={"1":[],"2":[],"3":[],"4":[]};results[fort]=subs;let st={id,name,level:lvl,password:pw,results};STUDENTS.push(st);saved.push(st)}
+ saveAll();renderAdminList();$('adminMsg').innerText='Saved Fortnight '+fort+' for '+name;$('sId').value='';$('sName').value='';$('sPass').value='';buildInputs();
 }
-function renderAdminList(){
-  let q=(document.getElementById('adminSearch').value||"").toLowerCase();
-  let list=STUDENTS.filter(s=>(s.name+" "+s.id).toLowerCase().includes(q));
-  let h='<table><tr><th>ID</th><th>Name</th><th>Level</th><th>Password</th><th>F1</th><th>F2</th><th>F3</th><th>F4</th><th>Action</th></tr>';
-  list.forEach(s=>{
-    let c=(f)=> (s.results && s.results[f] && s.results[f].length) ? "✅ "+s.results[f].length : "—";
-    h+=`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.level}</td><td>${s.password}</td><td>${c("1")}</td><td>${c("2")}</td><td>${c("3")}</td><td>${c("4")}</td><td><button class="small red" onclick="removeStudent('${s.id}')">Remove ✕</button></td></tr>`;
-  });
-  h+='</table><p style="margin-top:8px;font-weight:bold">Total: '+list.length+'</p>';
-  document.getElementById('adminList').innerHTML=h;
-}
-function removeStudent(id){if(!confirm('Remove '+id+' ? This removes ALL Fortnights for this learner.'))return;STUDENTS=STUDENTS.filter(x=>x.id!==id);saved=saved.filter(x=>x.id!==id);saveAll();try{renderHead();}catch(e){}renderAdminList();}
-function clearAll(){if(!confirm('Remove ALL students and ALL Fortnights?'))return;STUDENTS=[];saved=[];localStorage.removeItem('temeraire_students_v2');try{renderHead();}catch(e){}renderAdminList();}
-buildSubjectInputs();
-</script>
-</body>
-</html>
+function renderAdminList(){let q=($('adminSearch').value||'').toLowerCase();let list=STUDENTS.filter(s=>(s.name+s.id).toLowerCase().includes(q));$('adminList').innerHTML='<table><tr><th>ID</th><th>Name</th><th>Level</th><th>Pass</th><th>F1</th><th>F2</th><th>F3</th><th>F4</th><th></th></tr>'+list.map(s=>`<tr><td>${s.id}</td><td>${s.name}</td><td>${s.level}</td><td>${s.password}</td>${["1","2","3","4"].map(f=>`<td>${s.results?.[f]?.length?'✅':''}</td>`).join('')}<td><button class="small red" onclick="removeStudent('${s.id}')">Remove</button></td></tr>`).join('')+'</table>'}
+function removeStudent(id){if(!confirm('Remove '+id+'?'))return;STUDENTS=STUDENTS.filter(x=>x.id!==id);saved=saved.filter(x=>x.id!==id);saveAll();renderAdminList()}
+function clearAll(){if(!confirm('Remove ALL?'))return;STUDENTS=[];saved=[];localStorage.removeItem('temeraire_students_v2');renderAdminList()}
+buildInputs();
+</script></body></html>
